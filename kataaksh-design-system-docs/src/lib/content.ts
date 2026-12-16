@@ -16,7 +16,7 @@ const components: Item[] = [...files["components/index.md"].matchAll(/^## (.+)$|
 }, { g: "", out: [] }).out;
 
 export const ITEMS: Item[] = [
-  ...doc("Kataaksh", [["Introduction", "SKILL.md"], ["Decisions", "DECISIONS.md"], ["Facts", "FACTS.md"], ["Refine with questions", "references/refine.md"], ["Your own brand", "references/your-own-product.md"], ["Guest skills", "references/guest-skills.md"], ["Sources", "SOURCES.md"]]),
+  ...doc("Kataaksh", [["Introduction", "SKILL.md"], ["Decisions", "DECISIONS.md"], ["Facts", "FACTS.md"], ["Update an existing app", "references/existing-app.md"], ["Refine with questions", "references/refine.md"], ["Your own brand", "references/your-own-product.md"], ["Guest skills", "references/guest-skills.md"], ["Sources", "SOURCES.md"]]),
   ...doc("Foundations", [["Color", "foundations/02-color.md"], ["Typography", "foundations/03-typography.md"], ["Website and product", "foundations/16-website-and-product.md"], ["Layout", "foundations/04-layout-grid-responsive.md"],
     ["Radius and elevation", "foundations/05-radius-elevation-surfaces.md"], ["Motion", "foundations/10-motion.md"], ["States and effects", "foundations/15-states-and-effects.md"], ["Iconography", "foundations/08-iconography.md"], ["Anti-slop", "foundations/12-anti-slop.md"]]),
   ...doc("Brand", [["Brand essence", "foundations/01-brand-essence.md"], ["Gradients and light", "foundations/06-gradients-and-light.md"],

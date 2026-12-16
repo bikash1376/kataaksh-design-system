@@ -7,10 +7,6 @@ import "./index.css";
 import { DocsPage } from "@/components/docs/docs-page";
 import { ModeProvider } from "@/components/docs/mode";
 import { Demo } from "@/demo";
-import { Coldkeep } from "@/examples/coldkeep";
-import { Voltyard } from "@/examples/voltyard";
-import { ColdkeepV2 } from "@/examples/coldkeep-v2";
-import { VoltyardV2 } from "@/examples/voltyard-v2";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const link = document.createElement("link");
@@ -25,10 +21,6 @@ createRoot(document.getElementById("root")!).render(
           <BrowserRouter>
             <Routes>
               <Route path="/demo" element={<Demo />} />
-              <Route path="/examples/coldkeep" element={<Coldkeep />} />
-              <Route path="/examples/voltyard" element={<Voltyard />} />
-              <Route path="/examples/coldkeep-v2" element={<ColdkeepV2 />} />
-              <Route path="/examples/voltyard-v2" element={<VoltyardV2 />} />
               <Route path="/:slug?" element={<DocsPage />} />
             </Routes>
           </BrowserRouter>

@@ -1,6 +1,6 @@
 ---
 name: kataaksh-design-system
-description: Kataaksh brand and design system, a work-management product (tasks, docs, chat, AI) in black, white and one glow, with light and dark themes. Use whenever creating ANYTHING branded Kataaksh - landing pages, product UI, task lists, boards, AI chat, dashboards or marketing copy. Encodes tokens, Plus Jakarta Sans + Inter + Sometype Mono type, status and priority colour rules, 148 component specs, React + Vite + Tailwind v4 + shadcn + Motion setup, anti-slop rules and copywriting limits. Also works as a clean B2B design system for any other product, with its own name and logo. Triggers on "Kataaksh", "kataaksh.app", "Ask Kataaksh", any request for on-brand Kataaksh output, or "use the Kataaksh style" for another product.
+description: Kataaksh brand and design system, a work-management product (tasks, docs, chat, AI) in black, white and one glow, with light and dark themes. Use whenever creating ANYTHING branded Kataaksh - landing pages, product UI, task lists, boards, AI chat, dashboards or marketing copy. Encodes tokens, Plus Jakarta Sans + Inter + Sometype Mono type, status and priority colour rules, 148 component specs, React + Vite + Tailwind v4 + shadcn + Motion setup, anti-slop rules and copywriting limits. Also works for any other B2B product, with its own name and logo, and for restyling an existing app without changing its logic. Triggers on "Kataaksh", "kataaksh.app", "Ask Kataaksh", any request for on-brand Kataaksh output, or "use the Kataaksh style" or "update this app" for another product.
 ---
 
 # Kataaksh design system
@@ -10,6 +10,10 @@ description: Kataaksh brand and design system, a work-management product (tasks,
 
 ## 1. Workflow
 
+**Is there already an app in this folder?** Then read `references/existing-app.md` and follow its order instead of the steps below. Change how it looks and moves. Keep its framework, logic, routes, words and tests. Never start a new project beside it.
+
+**Building something new?**
+
 0. **Website or app? Check the brief first** with `references/project-intake.md`. Read the prompt, infer what you can, and ask only what is still open. If the person says "just build", use the defaults.
    Building for a product that isn't Kataaksh? Read `references/your-own-product.md` first.
 1. **Name the surface:** website or product (`foundations/16-website-and-product.md`). Many parts have a look for each. Check the **Variants** table in the spec.
@@ -18,7 +22,7 @@ description: Kataaksh brand and design system, a work-management product (tasks,
 3. **Always read:** `tokens/tokens.css`, `DECISIONS.md`, `FACTS.md`, `foundations/12-anti-slop.md`.
 4. **Read the format file:** `formats/web-pages.md` or `formats/product-screens.md`.
 5. **Pick components** from `components/index.md` and open only the ones you need. It is a menu, not a checklist.
-6. **Scaffold** with `references/stack-setup.md`: React + Vite + npm, Tailwind v4, shadcn on Base UI, Motion. No Next.js unless asked.
+6. **Scaffold, only if there is no project yet,** with `references/stack-setup.md`: React + Vite + npm, Tailwind v4, shadcn on Base UI, Motion. No Next.js unless asked.
 7. **Render and look** at 375, 768 and 1440: `node scripts/render.js <url or file> out.png 1440 full`.
 8. **Run `checklists/qa.md`** before calling it done.
 9. **Coming back to change something?** If the person wants to be asked, use `references/refine.md`: look first, four questions at most, then build. A clear request needs no questions. After a first version, offer this once in one line.
@@ -68,7 +72,7 @@ Motion     200ms (.25,.46,.45,.94) ; entrances (.22,1,.36,1) ; Motion for moveme
 | `foundations/` | Essence, color, type, layout, radius, light, icons, imagery, motion, anti-slop, voice, copy, states and effects, website and product |
 | `components/index.md`, `components/reference/*` | 148 component specs (generated from `scripts/components.txt`) |
 | `formats/` | Web pages, product screens |
-| `references/` | Intake questions, stack setup, using it for your own product, guest skills |
+| `references/` | Updating an existing app, intake questions, stack setup, using it for your own product, guest skills |
 | `vendor/` | Three guides by other people: Stageshow (product demos), Taste (landing pages), Copywriting. Advice only |
 | `assets/` | Fonts (SIL OFL), work icons |
 | `DECISIONS.md` | Which variant to use, by situation |

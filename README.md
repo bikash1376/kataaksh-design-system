@@ -14,10 +14,13 @@ cd kataaksh-design-system-docs
 npm install
 npm run dev
 ```
-Then open http://localhost:3007. Keep the two folders side by side, because the docs read the skill directly. React components are in `src/components/`, and four example pages are in `src/examples/`.
+Then open http://localhost:3007. Keep the two folders side by side, because the docs read the skill directly. React components are in `src/components/`.
 
 ## For your own product
 Start with `kataaksh-design-system/references/your-own-product.md`. It says what to change, beginning with the name and logo.
+
+## For an app you already have
+Open the app's folder in your agent and say: "Use the kataaksh-design-system skill to update this app. Change only how it looks and moves." It keeps your framework, logic and tests, and goes one screen at a time. The rules are in `references/existing-app.md`.
 
 ## Refine what you made
 Ask your agent to "refine it with questions". It looks at the page, asks up to four, then changes only what you answered.

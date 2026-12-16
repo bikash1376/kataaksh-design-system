@@ -1,5 +1,7 @@
 # Stack setup
 
+For a new project only. To update an app that exists, use `existing-app.md`.
+
 React + Vite + TypeScript, npm, Tailwind v4, shadcn on Base UI, Motion. No Next.js.
 
 ```bash

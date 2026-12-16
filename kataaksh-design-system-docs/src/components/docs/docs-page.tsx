@@ -1,10 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import ReactMarkdown, { type Components } from "react-markdown";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import remarkGfm from "remark-gfm";
 import { motion } from "motion/react";
-import { ChevronDown, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { GROUPS, getDoc, type Doc, type Item, type Token } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -14,7 +13,6 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Preview } from "@/components/previews";
 import { ModeToggle, ThemeToggle, useMode } from "./mode";
 
-const EXAMPLES = [["/examples/coldkeep-v2", "Coldkeep v2", "Landing page, with a moving demo"], ["/examples/voltyard-v2", "Voltyard v2", "Dashboard, rebuilt"], ["/examples/coldkeep", "Coldkeep", "Landing page, cold freight"], ["/examples/voltyard", "Voltyard", "Dashboard, van charging"], ["/demo", "Kataaksh", "Landing page, task management"]];
 /** Checklists are for reading here, so the box is a drawing. Empty table corners are not headings. */
 const MD: Components = {
   input: () => <span aria-hidden className="mr-2.5 inline-block size-3.5 rounded-[4px] border border-[var(--k-line-strong)] align-[-2px]" />,
@@ -152,11 +150,11 @@ export function DocsPage() {
         <div className="mx-auto flex h-[60px] max-w-[1280px] items-center gap-4 px-5">
           <span className="lg:hidden"><IconButton label="Open navigation" size={32} onClick={() => setOpen(true)}><Menu /></IconButton></span>
           <Link to="/" aria-label="Kataaksh docs, home"><Wordmark /></Link>
-          <div className="ml-auto flex items-center gap-2 sm:gap-4"><Popover><PopoverTrigger className="hidden h-8 items-center rounded-lg px-2.5 text-sm text-[var(--k-ink-2)] transition-colors hover:bg-[var(--k-bg-mute)] hover:text-[var(--k-ink)] aria-expanded:bg-[var(--k-bg-mute)] sm:flex min-[68.75rem]:hidden">Install</PopoverTrigger><PopoverContent align="end" className="w-72 rounded-xl p-4"><Install /></PopoverContent></Popover><DropdownMenu><DropdownMenuTrigger className="hidden h-8 sm:flex items-center gap-1 rounded-lg px-2.5 text-sm text-[var(--k-ink-2)] transition-colors hover:bg-[var(--k-bg-mute)] hover:text-[var(--k-ink)] aria-expanded:bg-[var(--k-bg-mute)]">Examples<ChevronDown className="size-3.5" /></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-[260px] rounded-xl p-1.5">{EXAMPLES.map(([to, name, text]) => <DropdownMenuItem key={to} className="rounded-lg p-2" render={<Link to={to} />}><span><span className="block font-medium">{name}</span><span className="block text-[13px] text-[var(--k-ink-2)]">{text}</span></span></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu><ModeToggle /><ThemeToggle /></div>
+          <div className="ml-auto flex items-center gap-2 sm:gap-4"><Popover><PopoverTrigger className="hidden h-8 items-center rounded-lg px-2.5 text-sm text-[var(--k-ink-2)] transition-colors hover:bg-[var(--k-bg-mute)] hover:text-[var(--k-ink)] aria-expanded:bg-[var(--k-bg-mute)] sm:flex min-[68.75rem]:hidden">Install</PopoverTrigger><PopoverContent align="end" className="w-72 rounded-xl p-4"><Install /></PopoverContent></Popover><ModeToggle /><ThemeToggle /></div>
         </div>
       </header>
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="left" className="w-[300px] overflow-y-auto p-4"><SheetTitle className="mb-2 px-2.5">Docs</SheetTitle><Nav slug={slug} id="drawer" onNavigate={() => setOpen(false)} /><p className="mb-1 mt-6 px-2.5 text-sm font-semibold">Examples</p><ul>{EXAMPLES.map(([to, name, text]) => <li key={to}><Link to={to} className="block rounded-lg px-2.5 py-1.5 text-sm hover:bg-[var(--k-bg-mute)]">{name}<span className="block text-[13px] text-[var(--k-ink-2)]">{text}</span></Link></li>)}</ul><div className="mt-6 px-2.5"><Install /></div></SheetContent>
+        <SheetContent side="left" className="w-[300px] overflow-y-auto p-4"><SheetTitle className="mb-2 px-2.5">Docs</SheetTitle><Nav slug={slug} id="drawer" onNavigate={() => setOpen(false)} /><div className="mt-6 px-2.5"><Install /></div></SheetContent>
       </Sheet>
       <div className="mx-auto grid max-w-[1280px] px-5 lg:grid-cols-[212px_minmax(0,1fr)] lg:gap-10 min-[68.75rem]:grid-cols-[190px_minmax(0,1fr)_184px] min-[68.75rem]:gap-8 xl:grid-cols-[212px_minmax(0,1fr)_184px] xl:gap-10">
         <aside aria-label="All pages" className="no-scrollbar sticky top-[60px] hidden h-[calc(100vh-60px)] overflow-y-auto py-8 lg:block"><Nav slug={slug} id="rail" /></aside>

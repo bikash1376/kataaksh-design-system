@@ -2,6 +2,8 @@
 
 Kataaksh is a working name, and the system has no logo. Most of it is about clarity, not about tasks. Use it for any B2B product by changing four things and keeping the rest.
 
+Already have the app built? Read `existing-app.md` too. It says how to change the look without touching the logic.
+
 ## Change
 | Part | Do this |
 |---|---|
@@ -40,12 +42,3 @@ It asks which agent to use, such as Claude Code, Codex or Cursor. By hand: copy 
 2. `FACTS.md` and the demo data. Work the numbers out, so they agree with each other.
 3. The picture. Build it working before the rest of the page.
 4. Copy, then sections, then `checklists/qa.md`.
-
-## Worked examples
-In the docs project, under `src/examples/`:
-| Example | Surface | The picture |
-|---|---|---|
-| **Coldkeep**, cold freight | Website | A load's temperature along its road, which you can drag through |
-| **Voltyard**, electric van charging | Product | Every van's night on one clock, replanned as you change it |
-| **Coldkeep v2**, made with the guest guides | Website | A load warms, the driver gets a call, and it cools again |
-| **Voltyard v2** | Product | One answer first: how many vans will be ready, and what would fix the rest |

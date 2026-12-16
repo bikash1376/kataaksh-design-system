@@ -1,5 +1,7 @@
 # Project intake
 
+For something new. If the folder already holds an app, go to `existing-app.md`.
+
 Before a website or app, settle four things. Infer from the prompt first and ask only what is left, in one round.
 
 | Question | Options (default first) | Infer from |

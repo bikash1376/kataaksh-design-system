@@ -64,3 +64,10 @@
 - [ ] `vendor/copywriting/references/ai-tells.md` read against every line
 - [ ] The demo has three to five beats, a pause button, and a still that tells the story
 - [ ] The demo has its own phone drawing
+
+## When the app already existed
+- [ ] Same framework, routes, words and data calls as before
+- [ ] Types, lint, tests and build give the same result as before, or better
+- [ ] No test was edited to make it pass, unless it checked the old look, and that was said
+- [ ] Everything on the list of what must survive was tried by hand, including the empty, loading, error and no-permission states
+- [ ] The diff holds only looks and motion
