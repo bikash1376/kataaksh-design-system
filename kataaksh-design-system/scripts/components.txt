@@ -1,0 +1,2126 @@
+# Button | Actions | m | Starts an action. Ink on white, never a brand colour. | icon-button, button-group, cta-banner
+S `primary`: `--k-ink` fill, white text. Hover `--k-ink-hover`.
+S `secondary`: `--k-bg-mute` fill, ink text. Hover `--k-bg-press`.
+S `outline`: white, 1px `--k-line-strong`. For toolbars and dialogs.
+S `ghost`: no fill until hover. For rows and panels.
+S `danger`: `--k-blocked-solid` fill. Only inside a confirm dialog.
+S Sizes: sm 28px, md 32px, lg 40px (all radius 8, 14px/600); xl 52px, radius 15, 18px/650, marketing only.
+V primary, sm to lg | Product | The one main action in a view | 28, 32 or 40px, radius 8
+V primary, xl | Website | Hero and final call to action | 52px, radius 15, 18px text
+V secondary | Both | The choice beside the primary | Grey fill, no border
+V outline | Product | Toolbars, dialogs, menus | 1px border
+V ghost | Product | Inside rows and panels | Shows only on hover
+V night | Website | On a black section or plan | White fill
+V danger | Product | The confirm step of deleting | Red fill
++ Committing something: Create task, Invite, Start free.
+- Moving between views of the same data: use **View tabs**.
+- A link inside a sentence: use a text link.
+M Show one primary per view. >> a second one removes the answer to "what do I press?"
+M Start the label with a verb. Two to four words.
+M Keep the width while loading: swap the icon for a spinner and leave the label.
+N Use indigo or a gradient as the fill. >> colour is kept for status and AI
+N Use the xl size inside the product.
+A Use `<button>` for actions and `<a>` for navigation.
+A Focus shows a 2px blue outline, offset 2px.
+A The compact sizes need a 44px hit area on touch.
+E Long translated label => Wrap the row of buttons, not the label
+E Submit pressed twice => Set `aria-busy` and ignore the second press
+E Disabled with no visible reason => Keep it enabled and explain on press
+P variant | primary \| secondary \| outline \| ghost \| danger | primary
+P size | sm \| md \| lg \| xl | md
+P loading | boolean | false
+T k-ink k-ink-hover k-bg-mute k-bg-press k-r-control k-r-cta k-dur k-ring
+
+# Icon button | Actions | m | A square button for a known action where a label would repeat itself. | button, tooltip
+S Square: 24, 28 or 32px, radius 6 to 8, 16px icon in `--k-ink-2`.
+S Hover `--k-bg-mute` and ink icon. Active view: `--k-bg-select`.
++ Toolbars, row actions, closing a panel.
+- The main action of a page: use **Button**.
+M Give it an `aria-label` and a tooltip with the shortcut.
+S Reveal row actions on hover and on keyboard focus.
+N Use an icon people have to guess. Add a label instead.
+A Reveal on `:focus-within` too, not only on hover.
+E Touch screen without hover => Show the overflow button at all times
+P label | string | required
+P size | 24 \| 28 \| 32 | 28
+T k-ink-2 k-bg-mute k-bg-select k-r-control
+
+# Button group | Actions | m | Two or more related actions joined into one control. | button, dropdown-menu
+S Shared 1px border, radius 8 on the outside corners, hairline between the parts.
+S Split button: the action, then a chevron that opens its variants.
++ New task plus other things you can create.
+- Switching a view: use **Segmented control**.
+M Keep every part the same height and variant.
+N Join unrelated actions because they sit close together.
+A Give the chevron its own label: "More create options".
+E Narrow screen => Collapse into one button with a menu
+P items | Action[] | required
+T k-line-strong k-r-control
+
+# Copy button | Actions | d | Copies a value and says so. | code-block, toast
+S Ghost button with a copy icon. After the press: a tick and "Copied" for 1.4s.
+S The label morphs to "Copied" with Torph, then back after 1.4s.
++ Task links, API keys, code.
+- Long text people will edit first.
+M Confirm in place. >> a toast for every copy is noise
+A Announce "Copied" through an `aria-live="polite"` region.
+E Clipboard blocked => Select the text and say "Press Ctrl+C"
+P value | string | required
+T k-ink-2 k-done-fill
+
+# Input | Inputs | d | One line of typed text. | field, combobox
+S 32px in product, 40px in forms. White, 1px `--k-line-strong`, radius 8, 14px text (16px on mobile).
+S Focus: blue border and a soft 3px blue ring. Invalid: red border, message below.
+S Search variant: full radius, leading icon, shortcut on the right.
++ Names, titles, search.
+- Several lines: use **Textarea**.
+M Put it in a **Field** with a visible label. >> a placeholder disappears as soon as you type
+M Set the right `type` and `autocomplete`.
+S Match the width to the expected answer.
+N Show an error while someone is still typing.
+A Link help and error text with `aria-describedby`.
+A Set `aria-invalid` when invalid.
+E Pasted value with spaces => Trim on blur
+E Read only => `--k-bg-soft` fill, text stays selectable
+P type | text \| email \| search \| password \| url | text
+P invalid | boolean | false
+T k-line-strong k-blue k-blocked-solid k-r-control
+
+# Textarea | Inputs | d | Several lines of plain text that grows as you type. | input, prompt-input
+S Same border and focus as Input. Starts at 3 lines, grows to 10, then scrolls.
++ Descriptions and comments.
+- Talking to AI: use **Prompt input**.
+M Keep what was typed if the request fails.
+S Show a counter only for the last 20% of a limit.
+A Cmd or Ctrl + Enter submits. Enter adds a line.
+E Very long paste => Stop growing at 10 lines and scroll inside
+P maxRows | number | 10
+T k-line-strong k-r-control
+
+# Field | Inputs | d | A label, a control and its help or error text. | input, select, checkbox
+S Label 14px/500, 6px gap, control, 6px gap, help 13px in `--k-ink-2`.
+S The error replaces the help text, in `--k-blocked-solid`, with an icon.
++ Around every form control.
+- Around a filter chip or inline rename.
+M Keep the label visible.
+M Say how to fix it: "Use 8 characters or more".
+S Mark optional fields rather than required ones.
+A Connect the label with `htmlFor` and `id`.
+E Two errors at once => Show the first one to fix
+P label | string | required
+P error | string | n/a
+T k-ink-2 k-blocked-solid
+
+# Combobox | Inputs | d | Type to filter a known list, then pick. | select, avatar, tag
+S Input on top, list in a popover. Rows 32px, radius 6, tick on the right when chosen.
+S People rows lead with a 20px avatar.
++ Assignees, tags, lists of more than ten.
+- Fewer than seven fixed options: use **Select**.
+M Put the current user first in people lists.
+M Offer "Create 'name'" when nothing matches and creating is allowed.
+A Follow the ARIA combobox pattern: arrows move, Enter picks, Escape closes.
+E No match, creating not allowed => "No people called 'Ash'"
+P options | Option[] | required
+P multiple | boolean | false
+T k-shadow-pop k-bg-mute k-r-card
+
+# Date picker | Inputs | d | Picks a due date, with words as well as days. | popover, input
+S Popover with quick choices (Today, Tomorrow, Next week) beside a month grid.
+S Selected day: ink fill, white text. Today: indigo text.
++ Start and due dates.
+- Dates far in the past, such as a birthday: use an **Input**.
+M Show quick choices. >> most due dates are close
+S Accept typed words such as "fri" or "20 dec".
+N Use red for weekends. >> red means overdue
+A Arrow keys move by day, Page Up and Page Down by month.
+E Due date before start date => Move the start date too, and say so
+P value | Date \| null | null
+P range | boolean | false
+T k-ink k-indigo k-shadow-pop
+
+# Checkbox | Selection | d | Picks any number of items. | task-row, switch
+S 16px square, radius 4, 1.5px border. Checked: ink fill, white tick.
+S Ticked, the line draws itself from the left in 180ms. Some but not all ticked is a dash, never a tick.
++ Bulk selection, checklists, multiple choice.
+- Completing a task: use the round status control in a **Task row**.
+- An instant setting: use **Switch**.
+M Make the label part of the hit area.
+S Use the mixed state when only some children are selected.
+A Space toggles. The mixed state sets `aria-checked="mixed"`.
+E Select all with filters on => Select only what is visible, and say how many
+P checked | boolean \| "indeterminate" | false
+T k-ink k-line-strong k-r-chip
+
+# Radio group | Selection | d | Picks one option when seeing them all helps. | select, segmented-control
+S 16px circle, ink dot. Label 14px, optional description 13px.
++ Two to five options that need explaining.
+- More than five: use **Select**.
+M Preselect the safest option.
+A Arrow keys move inside the group. Tab leaves it.
+E Options of very different length => Align the radio to the first line
+P options | Option[] | required
+T k-ink k-line-strong
+
+# Switch | Selection | d | Turns a setting on or off straight away. | checkbox
+S 36 by 20px, 16px thumb, exactly 2px of track around it in both states. Small: 28 by 16, 12px thumb.
+S The thumb slides on a Motion spring: 300ms, bounce .15.
+S Off `--k-line-strong`, on `--k-ink`. The thumb slides its own width in 200ms.
+S Whole pixels only. >> shadcn's 18.4px track leaves an uneven edge
++ Settings that apply at once.
+- Forms with a Save button: use **Checkbox**.
+M Name the thing, not the state: "Email me a daily summary".
+M Move back and explain if saving fails.
+N Use green for on. >> green means done
+A Use `role="switch"` with `aria-checked`.
+E Setting controlled by an admin => Disable it and say who can change it
+P checked | boolean | false
+T k-ink k-line-strong k-dur
+
+# Slider | Selection | m | Sets a value by dragging, with the exact number beside it. | range-input, input, segmented-control
+S 4px track in `--k-line-strong`, filled up to the thumb. The thumb is white with a ring in the fill colour, and grows 10% on hover.
+S The name is on the left and the number on the right. Click the number to type one.
+S A mark is a small line on the track for a value worth choosing, with a link below that sets it.
+V sm | Product | Limits, zoom, settings | Ink fill, 16px thumb, 2px ring, 14px text
+V lg | Website | Calculators, anything people play with on a page | Indigo fill, 20px thumb, 3px ring, 16px text
+V range | Both | A lowest and a highest value | Two thumbs, filled between them, both numbers on the right
++ Limits, capacity, zoom, team size.
+- Two to four fixed choices: use **Segmented control**.
+- Only exact numbers matter: use **Input**.
+M Show the current value, and let people type it.
+M Show what changes while it moves. >> a slider with no visible effect is a guess
+S Say the unit with a space: "60 kW". Percent has none: "60%".
+S Use a mark when the product knows a good answer, and say why: "65 kW gets every van away".
+N Use the browser's own range control. >> it looks different in every browser, and its thick thumb matches nothing
+A Arrow keys move one step, Shift + arrow or Page keys move ten. Each thumb has its own name.
+E Touch => 44px of room around the thumb
+E Typed number out of range => Move to the nearest allowed value
+P value | number \| [number, number] | required
+P min, max, step | number | 0, 100, 1
+P size | sm \| lg | sm
+P mark | { value, label } | n/a
+T k-ink k-indigo k-line-strong k-bg-raise
+
+# Select | Selection | d | Picks one from a short fixed list. | combobox, radio-group
+S Looks like an Input with a chevron. Menu rows 32px, tick on the right.
++ Priority, role, sort order.
+- More than ten options: use **Combobox**.
+M Show icons when the options have them, such as status and priority.
+A Typing a letter jumps to the matching option.
+E Long option => Truncate in the trigger, show in full in the menu
+P options | Option[] | required
+P value | string | n/a
+T k-line-strong k-shadow-pop k-r-control
+
+# Segmented control | Selection | d | Switches between two to four views of the same thing. | tabs, view-tabs
+S **sm**, for toolbars: 32px, radius 8, `--k-bg-mute` track, 3px padding, 13px text.
+S **lg**, for pages: 44px pill, `--k-bg-soft` track, 4px padding, equal halves, 14px text.
+S The active part is `--k-thumb` with the raise shadow.
+S The white tile slides with a `layoutId` spring.
+V sm | Product | Toolbars, settings, plans in settings | 32px, radius 8, grey track
+V lg | Website | Monthly or yearly on the pricing page | 44px pill, equal halves
++ Day, week, month.
+- Going to a different page: use **Tabs**.
+M Keep labels to one word each: "Cheapest", not "Cheapest hours".
+M Keep every label on one line. Short of room, first tighten the side padding from 12px to 6px, then become a **Select**.
+M Try it at the narrowest width of its panel. >> panels can be dragged, so the width is never fixed
+N Use more than four segments.
+N Shrink the text. >> 13px is already the smallest size people work in
+A Use `role="radiogroup"`. Arrow keys move.
+E Narrow container => Tighter padding, then a Select with the same name and value
+E Longer words in another language => The same two steps
+P options | string[] | required
+P size | sm \| lg | sm
+T k-bg-mute k-bg-soft k-thumb k-shadow-raise k-r-control
+
+# Badge | Display | m | A small count or marker attached to something else. | tag, status-pill
+S Count: `--k-count` circle, 16px, white 11px/600.
+S `AI`: plum tint, 4px radius, marks fields that AI fills.
+S `New` or `Beta`: 20px high, radius 4, indigo tint and text, mono 12px/500 in capitals.
+S It sits 6px after the name, on the same line.
+V count | Product | Unread things | Round, pink
+V ai | Product | A field AI fills | Plum tint
+V new, beta | Both | A name in a menu, sidebar or settings | Mono capitals, indigo tint
++ Unread messages, beta features.
+- A category: use **Tag**.
+M Cap the count at 99+.
+N Show a zero.
+A Include the meaning: `aria-label="3 unread"`.
+E Count beside a truncated name => The name shrinks, the badge never does
+P variant | count \| ai \| new | count
+T k-count k-plum-bg k-plum-tx k-indigo-bg
+
+# Tag | Display | m | A coloured category label on a task. | badge, status-pill, filter-bar
+S Tint fill with dark text of the same hue, radius 6, 22px high, 13px/500.
+S Nine pairs: teal, red, indigo, plum, blue, amber, orange, green, grey.
++ Team, topic, client.
+- Progress: use **Status pill**.
+M Keep one hue per category across the workspace.
+M Show at most two on a row, then "+3".
+N Set tag text in capitals. >> capitals belong to status
+A Never rely on the hue. The word carries the meaning.
+E Custom colour chosen by a person => Generate the tint and check the text at 4.5:1
+P hue | teal \| red \| indigo \| plum \| blue \| amber \| orange \| green \| gray | gray
+T k-teal-bg k-teal-tx k-plum-bg k-plum-tx k-r-tag
+
+# Status pill | Display | m | Shows where a task stands, with a colour, a shape and a word. | priority-flag, task-row, board
+S Solid `--k-*-solid` fill, white 11px/600 capitals, radius 6. 24px in group headers, 18px inline.
+S Open is a grey tint with dark text and a dashed ring.
+S Icon only in rows: 16px in the bright `fill` shade.
++ Group headers, inline task mentions, task detail.
+- Categories: use **Tag**.
+M Pair every colour with its icon shape. >> red and green look alike to many people
+M Use the `solid` shade behind white text.
+S Keep a workflow to seven statuses or fewer.
+N Use status colours for anything but status.
+A The row icon is a button labelled "Status: In progress. Change".
+E Custom status name over 20 characters => Truncate and show a tooltip
+P status | open \| progress \| review \| done \| blocked | open
+P size | sm \| md | md
+T k-done-fill k-done-solid k-progress-fill k-progress-solid k-review-solid k-blocked-solid k-r-tag
+
+# Priority flag | Display | m | A coloured flag and a word for how soon something matters. | status-pill, task-row
+S 16px solid flag. Urgent red, High amber, Normal indigo, Low grey. The word stays in `--k-ink-2`.
++ Task rows, cards and filters.
+- Deadlines: show the date.
+M Show the word at least once in view: column, tooltip or detail.
+S Leave the cell empty when no priority is set.
+N Colour the word. >> amber text is unreadable on white
+A A flag on its own needs `aria-label="Priority: High"`.
+E Most tasks are urgent => Suggest reviewing priorities; do not add a fifth level
+P level | urgent \| high \| normal \| low | n/a
+T k-urgent k-high k-normal k-low
+
+# Avatar | Display | m | Shows who, and whether they are around. | task-row, message
+S Circle: 20, 24, 32 or 40px. Photo, or white initials on the person's hue. Presence dot bottom right with a white ring.
+S Stack overlaps by 6px with a 2px white ring. Three, then "+2".
+S Agents use a rounded square, so people and software never look the same.
+V Person | Both | Assignees, authors | Circle
+V Agent | Product | AI teammates | Rounded square
+V Stack | Both | Several people on one thing | Overlapping, then "+2"
++ Assignees, authors, members.
+- Company logos: use a square tile.
+M Pick the hue from the person's id so it never changes.
+A `alt` is the name. In a stack, label the group.
+E Photo fails to load => Initials, with no flicker
+P name | string | required
+P kind | person \| agent | person
+P online | boolean | n/a
+T k-indigo-bg k-teal-bg k-done-fill
+
+# Kbd | Display | d | Shows a keyboard shortcut. | tooltip, command
+S 18px high, `--k-bg-mute` fill, radius 4, 11px.
++ Tooltips, menus and search.
+- Marketing decoration.
+M Show the keys for the person's system: ⌘ on Mac, Ctrl on Windows.
+A Put the shortcut in `aria-keyshortcuts` on the control.
+E Touch device => Hide it
+P keys | string[] | required
+T k-bg-mute k-r-chip k-font-mono
+
+# Stat | Display | d | One number that answers one question. | chart, card
+S Label 13px, number 32px Plus Jakarta 650 with tabular figures, then the change against a named period.
++ The top of a dashboard.
+- A number nobody will act on.
+M Name the comparison: "4 fewer than last week".
+N Colour a change green only because it went up. >> more bugs is not good news
+A Read as one sentence, not three fragments.
+E No data yet => A dash and the reason, not 0
+P label | string | required
+P value | string | required
+P change | string | n/a
+T k-ink k-ink-2 k-font-display
+
+# Card | Display | m | Holds one thing you can open or act on. | task-card, feature-card
+S `--k-bg`, 1px `--k-line`, radius 12, 16px padding. No shadow at rest.
+S Hover, only if clickable. With a border: it turns `--k-ink-disabled`. Without one, like **Article**: `--k-bg-hover` fades in behind the whole card.
+S **Link:** icon, title, one line. Docs and files.
+S **Article:** cover, topic, title, author, minutes. No border, 20px padding. See **Resource card** for sizes.
+S **Template:** cover joined to the card, title, author.
+S **Action:** `--k-bg-soft`, no border, cover, text and one full-width button.
+S **Agent:** a wash, square avatar, name, up to three lines.
+S **Category:** icon, name, count.
+V link | Product | Docs, files, widgets | Icon, title, one line
+V article | Website | Blog and guides | Cover, no border
+V template | Both | Template gallery | Cover joined to the card
+V action | Product | An index with something to do | Grey fill, full-width button
+V agent | Product | AI teammates | A wash and a square avatar
+V category | Website | A way into a group | Icon, name, count
++ A doc, a dashboard widget, a template.
+- Grouping a section: use space and a heading.
+M Use one variant per grid. Change the variant with the page, not within it.
+M Make the whole card one link when it opens something.
+N Nest a card in a card.
+A The link text is the title. Other actions sit outside the link.
+E Cards in one row with uneven text => Stretch to equal height, pin the footer
+P variant | link \| article \| template \| action \| agent \| category | link
+P href | string | n/a
+T k-line k-ink-disabled k-bg-soft k-r-card
+
+# Task row | Work | m | One task on one line. The core of the product. | task-list, status-pill, priority-flag
+S 36px high, 14px ink name, `--k-line-soft` hairline below.
+S Order: status icon, name, subtask count, then assignee, due, priority, tags in fixed columns.
+S Hover: `--k-bg-soft`, reveals checkbox, rename and more.
+S Overdue date in `--k-blocked-solid`.
++ Lists, search results, My work.
+- Reading the full task: open the detail in a **Sheet**.
+M Keep columns aligned between groups. >> people scan down, not across
+M Edit each cell in place, with the keyboard too.
+N Strike through a finished task. The tick is enough.
+N Wrap the name to a second line. Truncate it.
+A Use a real table or `role="grid"`. Enter opens the row, Space selects it.
+E Subtasks => Indent 24px per level, stop at three levels
+E Under 768px => Keep status, name, assignee and flag
+P task | Task | required
+P onChange | (patch) => void | n/a
+T k-line-soft k-bg-soft k-ink k-blocked-solid
+
+# Task list | Work | m | Tasks grouped by status, with shared columns. | task-row, board, filter-bar
+S Column header 13px `--k-ink-3`. Group header: chevron, status pill, count.
+S A group opens and closes on its height in 250ms. Its count morphs with Torph.
+S Group gap 24px. "Add task" closes every group.
++ The default view of a list.
+- Seeing flow between stages: use **Board**.
+M Order groups by workflow, with the most active first.
+M Add a task in place, with Enter to add the next one.
+S Render only visible rows past 100.
+A Group titles and "Add task" sit in rows of their own. A button straight inside a row group is skipped by screen readers.
+A The group header is a button with `aria-expanded`.
+E Empty group => Keep the header and "Add task"
+E Moving a task between groups => Animate the row to its new place with `layout`
+P groups | TaskGroup[] | required
+P groupBy | status \| assignee \| priority | status
+T k-ink-3 k-line k-space-6
+
+# Task card | Work | m | One task on a board. | board, card, avatar
+S White, 1px `--k-line`, radius 8, 12px padding, 264px wide.
+S Name up to three lines, then flag, date and tags. Assignee bottom right.
+S Hover: the border darkens, and quick actions appear in the top right corner.
++ Board columns and calendar previews.
+- Lists: use **Task row**.
+M Show only fields that have a value.
+S Cap the cover image at 120px high.
+A Draggable by keyboard: Space lifts, arrows move, Space drops.
+E Dragging => 2 degree tilt, pop shadow, dashed space left behind
+P task | Task | required
+T k-line k-shadow-raise k-shadow-pop k-r-control
+
+# Board | Work | m | Tasks in columns by status, moved by dragging. | task-card, status-pill
+S Columns 280px, 12px gap, `--k-bg-soft` fill, radius 12. Header: status pill, count, add.
+S Cards sit 8px apart. The drop target shows a dashed outline.
++ Seeing what is stuck.
+- Comparing dates or fields: use **Task list**.
+M Save the order inside a column.
+M Update the count while dragging.
+S Offer a limit per column, and tint the count amber above it.
+A Announce moves: "Fix login, moved to In review, position 2 of 4".
+E Many columns => Scroll sideways inside the board, never the page
+P columns | Column[] | required
+P onMove | (id, to, index) => void | required
+T k-bg-soft k-r-card k-space-3
+
+# View tabs | Work | m | Switches how the same tasks are shown. | tabs, segmented-control
+S 36px row. Each view: 20px coloured tile with a white icon, then its name at 14px/500.
+S Active: ink text with a 2px ink line on the bottom border. Others `--k-ink-2`.
++ List, board, calendar and docs for one space.
+- Different settings pages: use **Tabs**.
+M Keep the tile colour fixed per view type.
+S The new view floats up 8px and fades in, 250ms.
+S Put shared views left of the divider and personal views right.
+A Use `role="tablist"`. Arrow keys move.
+E Too many to fit => The rest go into a "3 more" menu
+P views | View[] | required
+P active | string | required
+T k-ink k-ink-2 k-line
+
+# App rail | Work | m | The thin black bar that switches between products. | sidebar
+S Night, 48px wide, radius 12, inset 8px. Icons 20px.
+S **With labels:** 72px wide, 11px name under each icon. The active one is 600.
+S The active icon turns white and sits in its own glow, one hue per product. The glow slides between items.
+S Hover: a faint white glow fades in over 200ms.
+V With labels | Product | The first weeks, and wide screens | 72px, name under the icon
+V Icons only | Product | People who know it, and narrow screens | 48px, names in tooltips
++ Home, chat, AI and apps.
+- Pages inside a product: use **Sidebar**.
+M Five items at most, then Apps.
+M Show a label under the icon or a tooltip.
+S Let only the active item glow. >> the glow is the "you are here"
+A Use `<nav aria-label="Products">` and `aria-current="page"`.
+E Under 768px => Becomes a bottom bar with four items
+P items | RailItem[] | required
+T k-night k-night-ink-2 k-glow-rail k-r-card
+
+# Sidebar | Work | m | Spaces, lists and people inside one product. | app-rail, badge
+S 232px, `--k-bg-soft`, hairline on the right. Rows 30px, radius 8, 14px.
+S Selected: `--k-bg-select`, ink text. Unread: weight 600 and a count.
+S Children sit on a 1px guide line, indented 20px.
+S Hover: row tint, and one or two actions appear where the count was.
++ The main navigation of the workspace.
+- Filters: use **Filter bar**.
+M Bold means unread and nothing else.
+S Let people reorder, pin and hide.
+A Tree rows take arrow keys: right opens, left closes.
+E Long space name => Truncate, tooltip after 500ms
+P sections | Section[] | required
+T k-bg-soft k-bg-select k-line k-r-control
+
+# Alert | Feedback | d | A message that stays until the situation changes. | toast, field
+S Tint fill, radius 8, 16px icon, 14px text, optional action on the right.
+S Info blue, success green, warning amber, error red.
+V In a page | Product | Trouble with what is on the page | Tint, radius 8
+V In a form | Both | Why sending failed | The same, above the fields
++ Billing trouble, lost connection, a read-only space.
+- A short confirmation: use **Toast**.
+M Say what happened and what to do next.
+N Stack more than one. Show the most serious.
+A `role="alert"` for errors, `role="status"` for the rest.
+E Dismissed but still true => Bring it back next session
+P tone | info \| success \| warning \| error | info
+T k-blue-bg k-amber-bg k-red-bg k-green-bg
+
+# Toast | Feedback | d | A brief confirmation with a way back. | alert
+S Ink fill, white 14px, radius 12, bottom centre. Leaves after 5s.
++ Task moved, link copied from a menu, undo.
+- Errors that need a decision: use **Alert** or **Dialog**.
+M Offer Undo for anything destructive.
+M Pause the timer on hover and focus.
+S Merge repeats: "3 tasks moved".
+A `role="status"`. Never move focus into it.
+E Several at once => Stack three, collapse the rest
+P message | string | required
+P action | { label, onClick } | n/a
+T k-ink k-r-card k-shadow-pop
+
+# Empty state | Feedback | d | Says what belongs here and how to begin. | button, skeleton
+S A 72px outline drawing in `--k-line-strong` with a small grey mark at its corner. Title 16px/600, one sentence, one button.
+S Inside a dashboard card: the drawing at 56px, one line, a small button.
+V Page | Product | A whole list or view | 72px drawing, title, sentence, button
+V Card | Product | Inside a dashboard card | 56px drawing, one line, small button
++ First use, no results, all done.
+- Loading: use **Skeleton**.
+M Tell the three cases apart: nothing yet, nothing found, nothing left.
+M With no results, offer to clear the filters.
+N Blame or cheer. State the fact.
+A The title is a heading.
+E No permission to add => Say who can, and hide the button
+P title | string | required
+P action | ReactNode | n/a
+T k-ink-2 k-ink-disabled
+
+# Skeleton | Feedback | d | Holds the space while content loads. | progress, ai-text
+S `--k-bg-mute` bars in the shape of what is coming: rows, card, text or board.
+S One light band crosses every bar at once, in 750ms, with `k-sheen`. >> it moves faster than a pulse, so the wait feels shorter
+V rows | Product | A task list or table | 36px lines with dots at both ends
+V card | Product | Inside a dashboard card | Square and line, three times
+V text | Product | A doc or a long answer | A title and three lines
+V board | Product | A board | Columns with cards
++ First load of a list or panel.
+- AI writing: use **AI text**.
+M Wait 200ms before showing it. >> a flash feels slower than nothing
+M Match the final size so nothing jumps.
+M Keep the frame, title and toolbar real. Only the content is a skeleton.
+N Colour the band. It is white in light, and faint white in dark.
+A `aria-busy="true"` on the region, bars hidden from screen readers.
+E Over 10 seconds => Replace with a message and Retry
+P shape | rows \| card \| text \| board | rows
+P label | string | Loading
+T k-bg-mute k-sheen
+
+# Progress | Feedback | d | Shows how much is done. | slider, stat
+S 6px bar, `--k-bg-mute` track, green for tasks, ink for uploads. Or a 16px ring.
++ Subtasks done, uploads, sprints.
+- Unknown length: use a spinner.
+M Pair it with numbers: "4 of 9".
+N Move backwards without saying why.
+A `role="progressbar"` with value, min and max.
+E Scope grew => Show the new total in the label
+P value, max | number | 0, 100
+T k-done-fill k-bg-mute
+
+# Change bar | Feedback | d | Where something is now, and where it will be. | progress, meter, schedule
+S 10px bar. Grey is now, indigo is what gets added, red stripes are what will be missing.
+S The number now is on the left, the number then on the right. Red when it falls short.
++ Batteries, stock, savings, storage after an import.
+- Work already done: use **Progress**.
+- Use against a limit: use **Meter**.
+M Write both numbers. The colours never stand alone.
+S Put bars under each other at the same width, so they compare.
+A One image with a sentence: "22% now, 90% by morning".
+E Falls short => Red stripes up to the goal, and the row says by how much
+P now, then, goal | number | required
+P label | string | required
+T k-indigo k-ink-faint k-bg-mute k-blocked-fill
+
+# Dialog | Overlays | d | Stops everything for one decision. | sheet, popover
+S White, radius 20, 24px padding, 440px wide. Backdrop black at 40%.
+S Title 18px/650. Actions bottom right, the primary last.
++ Deleting, confirming, a short form.
+- Reading or editing a task: use **Sheet**.
+M Name the action on the button: "Delete 3 tasks", not "OK".
+M Close on Escape and on backdrop click, unless something typed would be lost.
+N Open a dialog from a dialog.
+A Trap focus, return it to the trigger, label with the title.
+E Short screen => The body scrolls, the actions stay
+P open | boolean | false
+P title | string | required
+T k-r-panel k-shadow-pop k-dur-slow k-ease-out
+
+# Risky action | Overlays | d | Shows what will happen, then asks for a little effort. | dialog, toast, alert
+S A **Dialog** with the effects as a short list: what, and how many. Then one field, then the two buttons.
+V Type the name | Product | Deleting something many people use | The button works when the name matches. Capitals don't matter
+V Give a reason | Product | Overruling, reopening, changing pay | The reason goes in the log
++ Things that reach many people or can't be undone.
+- Anything Undo can fix: just do it, and show Undo.
+M Count the effects for real, before the dialog opens.
+M Say for how long it can be brought back.
+M Name the safe button for what it does: "Keep it".
+N Use it for everyday deletes. >> people learn to type without reading
+A The field says what to type, in its label. Focus starts in the dialog, not on the red button.
+E Someone changed the thing meanwhile => Count again, and ask again
+P effects | { label, value }[] | required
+P confirm | name \| reason | required
+T k-blocked-solid k-bg-soft k-r-panel
+
+# Sheet | Overlays | d | Opens detail beside the list without losing your place. | dialog, task-row
+S Right side, 560px, full height, hairline on the left. Full width under 768px.
++ Task detail, filters on mobile, navigation on tablets.
+- A yes or no question: use **Dialog**.
+M Keep the list usable behind it on desktop.
+S Put the open task in the URL.
+A Escape closes and focus returns to the row.
+E Opening another row => Swap the content, do not slide again
+P side | right \| left \| bottom | right
+T k-line k-shadow-pop k-ease-out
+
+# Popover | Overlays | d | A small panel attached to the thing you pressed. | dropdown-menu, tooltip
+S `--k-bg-raise`, radius 12, 8px padding, pop shadow with ring. 6px from the trigger.
+S Opens below. Line up its left edge with a field or button; centre it on anything tiny, like a number or a badge.
+S It grows from the trigger: 95% to 100% with a fade, from the edge that touches it. See **Motion**.
++ Pickers and quick edits.
+- A list of actions: use **Dropdown menu**.
+- Explaining a word or a plan feature: use **Help term**.
+M Save as people choose. No Save button.
+A Focus moves in on open and back on close.
+E Close to the screen edge => Flip, then shift
+P side | top \| bottom \| left \| right | bottom
+P align | start \| center \| end | center
+P sideOffset | number | 6
+T k-bg-raise k-r-card k-shadow-pop
+
+# Tooltip | Overlays | d | Names an icon or shows a shortcut. | kbd, icon-button
+S Ink fill, white 12px, radius 6, 500ms delay. No delay between neighbours.
++ Icon buttons and truncated names.
+- Anything people need in order to finish, because touch has no hover.
+M Keep it under six words.
+A Shows on focus too. Link with `aria-describedby`.
+E Disabled button => Wrap it so the tooltip still shows
+P label | string | required
+P keys | string[] | n/a
+T k-ink k-r-tag
+
+# Dropdown menu | Overlays | d | A list of actions for one thing. | popover, command
+S `--k-bg-raise`, radius 12, 4px padding. Rows 32px, radius 8, icon, label, shortcut.
+S Opens 6px below, left edges lined up. From a button at the right end of a row, line up the right edges.
+S Destructive rows sit last, after a divider, in `--k-blocked-solid`.
++ Row actions, account menu, create menu.
+- Picking a value: use **Select**.
+M Group by job, with at most three groups.
+S Show shortcuts so people can learn them.
+A Arrow keys move, letters jump, Escape closes.
+E Right click on a row => Open the same menu at the pointer
+P items | MenuItem[] | required
+T k-shadow-pop k-bg-mute k-r-card
+
+# Command | Overlays | d | Find or do anything from the keyboard. | dropdown-menu, kbd
+S 560px, radius 20, 48px input, rows 36px. Opens with ⌘K in 160ms.
+S An empty query shows recent items. Typing mixes tasks, docs, people and actions.
++ Global search and navigation.
+- The only way to reach a feature.
+M Keep the first result selected so Enter always works.
+M Show where a result lives: "in Website".
+S Offer "Ask Kataaksh" as the last row.
+A Combobox pattern. Announce the number of results.
+E Nothing found => Offer to create a task with that name
+P open | boolean | false
+T k-r-panel k-shadow-pop k-bg-mute
+
+# Navbar | Navigation | m | The top bar of the site. | mega-menu, footer
+S 60px, white at 90% with blur once scrolled. The brand, 24px high, left.
+S Links 15px Plus Jakarta 400, ink, 32px high, radius 8. Right: text link, secondary, primary at 32px.
++ Every marketing page.
+- The product, which has the **App rail**.
+M Keep five links or fewer.
+M One primary. It matches the hero's.
+A Add a "Skip to content" link first.
+E Under 1024px => Brand, primary and menu button. Links go in a sheet
+P items | NavItem[] | required
+T k-nav-h k-r-control k-ink
+
+# Mega menu | Navigation | d | A panel of products under one nav item. | navbar
+S `--k-bg-raise`, radius 20, pop shadow.
+S **Columns:** four columns under mono labels, 36px rows with a 20px app icon and the name only. For many products.
+S **Name and line:** two columns, 20px app icon, 14px/600 name, 13px line. Up to eight.
+S **Featured:** two or three links with a 44px soft tile.
+S Panels share one container that resizes, 350ms.
+V Columns | Website | More than eight products | Names only, mono labels
+V Name and line | Website | Up to eight products or teams | Name with one line under it
+V Featured | Website | Two or three things to push | 44px soft tile
++ More than five products.
+- Fewer: use a plain menu.
+M Open on click, and on hover after 100ms.
+S Mark at most two items as New.
+N Put a promo image in every panel.
+A The trigger has `aria-expanded`. Escape closes and returns focus.
+E Pointer moves diagonally to the panel => Wait 150ms before closing
+P columns | Column[] | required
+T k-r-panel k-shadow-pop k-dur-slow
+
+# Tabs | Navigation | d | Switches sections of one page. | view-tabs, segmented-control
+S Text 14px/500, 2px ink line under the active tab, hairline under the row.
++ Settings, profile, documentation.
+- Views of tasks: use **View tabs**.
+M Keep the state in the URL.
+S Keep the panel height steady.
+S The line slides to the new tab. The content floats up 8px and fades in, 250ms.
+A `tablist`, `tab` and `tabpanel`, with arrow keys.
+E Overflow => Scroll sideways with a fade at the edge
+P items | Tab[] | required
+T k-ink k-line
+
+# Breadcrumb | Navigation | d | Shows where this sits, and the way back up. | sidebar
+S 13px `--k-ink-2`, chevron between, last item ink.
++ Space, folder, list, task.
+- Pages only one level deep.
+M Make every level but the last a link.
+A `<nav aria-label="Breadcrumb">`, last item `aria-current="page"`.
+E Deep path => Keep the first and last two, fold the middle into a menu
+P items | Crumb[] | required
+T k-ink-2 k-ink
+
+# Pagination | Navigation | d | Moves through numbered pages. | table
+S 32px buttons, current one in `--k-bg-select`.
+S The range, "41 to 60 of 120", morphs with Torph.
++ Audit logs, invoices, public lists.
+- Task lists: load more on scroll.
+M Show the range: "41–60 of 212".
+A `aria-current="page"` on the current number.
+E Two pages or fewer => Previous and Next only
+P page, pages | number | required
+T k-bg-select k-r-control
+
+# Footer | Navigation | d | The site map at the end of a page. | navbar
+S White, hairline on top. Link columns 14px `--k-ink-2`, column titles 14px/600 ink.
++ Every marketing page.
+- The product.
+M Close with the legal line and language.
+N Repeat the CTA banner here.
+A `<footer>` with one labelled `<nav>`.
+E Mobile => Two columns, not an accordion
+P columns | Column[] | required
+T k-ink-2 k-line
+
+# Announcement pill | Marketing | m | One piece of news above the headline. | navbar
+S 30px, full radius, 14px/600, `k-ring-glance` hairline, chevron at the end.
++ A launch or an event that is live now.
+- A category label above the title.
+M Link somewhere. >> a pill that does nothing is decoration
+M Use one per page, and remove it after six weeks.
+A The whole pill is one link.
+E No news => Leave it out
+P href | string | required
+T k-grad-glance k-r-full
+
+# Section header | Marketing | m | A section's claim, and one line to support it. | feature-card
+S Centred, `k-h2`, optional `k-fade`, then 18px in `--k-ink-2`. 48px to the content.
++ The start of a marketing section.
+- Product pages: use a plain 18px title.
+M Make a claim, not a label: "Know what's stuck", not "Features".
+S Skip the supporting line if the title already says it.
+N Put a small uppercase label above it.
+A One `h2` per section, in order.
+E Title wraps to three lines => Shorten it
+P title | string | required
+P lead | string | n/a
+T k-fs-h2 k-grad-ink k-ink-2
+
+# App grid | Marketing | m | The whole product as one ruled grid. | feature-card
+S Hairline grid with no gaps. Small cells: 24px icon over a 14px name in `--k-ink-2`. Large cells carry a wash and a live crop.
+S Outer cells fade to white at the sides.
++ Showing breadth once.
+- Explaining a feature: use **Feature card**.
+M Give large cells to four products at most.
+S Turn icon and name ink on hover.
+A Cells are links with visible names.
+E Mobile => Two columns, large cells first
+P cells | Cell[] | required
+T k-line k-wash-warm k-wash-cool k-wash-pink k-wash-indigo
+
+# Feature card | Marketing | d | One capability, shown by the real interface. | app-grid, card
+S Radius 20, 1px `--k-line`, wash at the top, live crop, then title 18px/650 and one sentence.
++ Two to four main capabilities.
+- A list of small features: use **App grid**.
+M Show a working piece of UI, not an icon.
+M Give each card in a set its own wash.
+N Add a "Learn more" to every card. Link the title.
+A Mark the demo `aria-hidden` and describe it in the text.
+E Demo wider than the card => Crop it on the right, never shrink the text
+P title | string | required
+P wash | warm \| cool \| pink \| indigo | cool
+T k-r-panel k-line k-wash-cool
+
+# Logo bar | Marketing | m | Customers, in one quiet line. | testimonial
+S Mono label on the left, five or six logos in `--k-ink-2`, 24px high, in equal columns.
+S With more logos than fit, the whole set swaps every 4s. All the logos leave together, to 80% size, a 5px blur and no opacity in 120ms. The next set arrives together, the same way.
++ When real customers have agreed to it.
+- Before that. Leave the section out.
+S Pointing at any logo shows all of them in their own brand colours, over 200ms. They go back to one colour when the pointer leaves.
+M Use real logos, in one colour until someone points at them.
+M Colour the whole set at once, never only the logo under the pointer.
+M Pause while the pointer is over it, while it is off screen, and with a small pause button. >> anything that moves by itself for over five seconds needs a way to stop
+N Stagger the logos. >> the set should read as one change
+N Scroll logos sideways here. The slow line belongs to the Strip layout of **CTA banner**. >> a name should hold still long enough to read
+N Swap fewer than two full sets. Show them still.
+A Screen readers get one still list of every name. The moving copy is hidden from them.
+E Reduced motion => Every logo, still, in rows
+E Touch screen => Logos stay in one colour, because there is no hover
+E A brand colour is too dark or too light for the theme => Use that company's logo for dark or light backgrounds
+E Mobile => Two per row, label on top
+P logos | Logo[] | required
+P per | number | 5
+P hold | number (ms) | 4000
+T k-ink-2 k-font-mono
+
+# Testimonial | Marketing | d | One real person on one real result. | logo-bar
+S Quote 26px Plus Jakarta 650, then avatar, name, role. No quotation mark graphic.
++ One strong quote, with permission.
+- Invented people. `FACTS.md` has no quotes yet.
+M Trim to the sentence that matters.
+A Use `<figure>`, `<blockquote>` and `<figcaption>`.
+E Long quote => Cut it, do not shrink it
+P quote | string | required
+P name, role | string | required
+T k-fs-h3 k-ink-2
+
+# CTA banner | Marketing | m | The last ask on the page. Five layouts to start from. | button, logo-bar, newsletter-form
+S Radius 35, 20 on phones. Choose a layout, then a ground, then a picture. They mix freely, and these five are starting points: if the person has their own idea or a reference, build that with the same rules.
+S Grounds: night (black, one glow at the bottom edge), ink (`--k-ink` as in light mode), glance (`--k-grad-stage` with `k-grain`), soft (`--k-bg-hover`).
+V Centred | Website | Every page. The default, on night | A short line above, title, one button, one quiet link. On any ground
+V Product rising | Website | Home page, a launch | A tile with the brand mark, title, button, then the product coming up from the bottom edge and fading into the ground. A phone may overlap it on the right
+V Side by side | Website | Booking a demo, talking to sales | Ink. Words and two buttons left, the product leaning in from the right and breaking out of the top edge. Words only on phones
+V Strip | Website | A long page that already showed the product | Glance. Title left, button right, a slow line of logos below
+V Cast | Website | Agents, a team, an event | Glance. Big title, five people or agents along the bottom, the middle one largest, the button in front of them
++ Once, before the footer. Glance is for the home page or one campaign page.
+- In the middle of a page, or twice on one page.
+M Repeat the hero's action word for word.
+M On glance, use white text of at least 19px bold. The lighter parts of the gradient reach 3:1, not 4.5:1.
+M Use real product screens, real customers and people who agreed to be shown. No logos to show: leave the line out.
+M Logos move right to left at about 26px a second. They stop under the pointer, off screen, with the pause button, and with reduced motion.
+S The picture rises once when first seen: 40px, 700ms, the cast 100ms apart. The words don't move.
+N Cover a face with the button or the title.
+N Add new information here.
+A The product picture is hidden from screen readers and can't be pressed or tabbed to. Logos are read once, as a list.
+E Mobile => 20px side padding. The cast drops to three. The product is cut at the right, not shrunk
+E A small ask, such as an email address => The banner in **Newsletter form**
+P ground | 'night' \| 'ink' \| 'glance' \| 'soft' | 'night'
+P eyebrow | string | n/a
+P title | string | required
+P action | string | required
+P second | string | n/a
+T k-night k-ink k-bg-hover k-grad-stage k-r-stage
+
+# Table | Data | d | Rows and columns for comparing. | task-list, pagination
+S Header 13px `--k-ink-3`, rows 40px, hairlines between rows only. Numbers right, in tabular figures.
++ Members, invoices, usage.
+- Tasks: use **Task list**.
+M Keep the header visible while scrolling.
+S Sort by the column people came for.
+N Stripe the rows.
+A Real `<table>` with `scope` on headers and `aria-sort`.
+E Narrow screen => Scroll inside, with the first column fixed
+P columns | Column[] | required
+P rows | Row[] | required
+T k-line-soft k-ink-3
+
+# Filter bar | Data | d | Narrows a list, and shows how. | tag, combobox
+S Full-radius chips, 28px, 1px border. Active: indigo tint with an x.
+S Reads as a sentence: "Assignee is Meera".
++ Task lists, boards and tables.
+- Finding one item: use **Command**.
+M Show every active filter.
+M Offer Clear next to the chips, with the count of results.
+S Let people save the set as a view.
+A Each chip is a button, with a separate one to remove it.
+E Filters hide everything => Empty state with "Clear filters"
+P filters | Filter[] | required
+T k-indigo-bg k-indigo-tx k-r-full
+
+# Timeline | Data | d | Tasks as bars across days. | board, date-picker
+S Day columns 40px, rows 36px. Bars 24px, radius 6, in the status tint with dark text. Today is a 1px red line.
++ Overlaps and dependencies.
+- A list of deadlines: use **Task list**.
+M Drag the middle to move and the edge to resize.
+S Draw dependencies as 1px grey elbows, red when broken.
+A Offer the same data as a list.
+E Task without dates => List it on the left, ready to drag in
+P tasks | Task[] | required
+P scale | day \| week \| month | day
+T k-blue-bg k-green-bg k-urgent k-line-soft
+
+# Schedule | Data | d | Hours across, one row per thing: when it is free, when it runs, when it must end. | timeline, change-bar, calendar-view
+S Hours stay on top of the rows, with a hairline down from each. Rows 48px, name and state on the left.
+S A pale bar is the time allowed. Solid bars are when it runs, joined into one block per stretch, with the length written inside.
+S The end is a small handle with its time always written beside it.
+S A key above the rows names all three marks.
++ Night jobs, charging, shifts, room bookings.
+- Work across days or weeks: use **Timeline**.
+- Only the result matters: use a list with **Change bar**.
+M Name every mark in the key, in the words of the product.
+M Join neighbouring half hours into one block. >> a row of squares reads as a code to crack
+M Keep the hours in view above the rows.
+S Offer it as a second view. Start on the list.
+N Make height mean something inside a row as well.
+A The handle is a slider with the time as its value. Each row reads its blocks as text.
+E Narrow screen => Scrolls sideways, names stay in place
+E Ends too early => The time turns red and the row says what is missing
+P rows | { id, title, note, from, to, blocks, bad }[] | required
+P band | { from, to, label } | n/a
+P words | { span, block, end } | required
+P onEnd | (id, to) => void | n/a
+T k-indigo k-bg-mute k-line-soft k-red-tx
+
+# Chart | Data | d | Answers one question about the work. | stat
+S Title states the finding. One hue, others grey. Hairline grid, 13px labels, no frame.
++ Workload, throughput, burndown.
+- Two numbers: write a sentence.
+M Start bars at zero.
+M Label values directly. Skip the legend.
+N Use status colours for other categories.
+A Give a text summary and the data as a table.
+E One category dwarfs the rest => Sort it, then label the values
+P data | Point[] | required
+T k-indigo k-ink-disabled k-line-soft
+
+# Code block | Data | d | Code people will copy. | copy-button
+S `--k-bg-soft`, radius 12, mono 13px with 24px lines. Language tabs or a file name on top, copy on the right.
+S Colours come from the tag text set: strings green, keywords plum, numbers orange, functions blue, comments `--k-ink-3`.
+S A line that matters has an `--k-indigo-bg` band.
++ API examples.
+- A single command name: use inline code.
+M Make the example run as written.
+S Use Shiki with these colours when a site shows a lot of code.
+A Scrollable region with `tabindex="0"` and a label.
+E Long lines => Scroll inside the block
+P files | { name, code, mark? }[] | required
+T k-bg-soft k-font-mono k-r-card k-green-tx k-plum-tx k-orange-tx k-blue-tx k-indigo-bg
+
+# AI text | AI | m | Marks words that AI is writing right now. | message, badge
+S `k-ai-text` gradient. Add `k-shimmer` while generating.
+S Once finished it becomes plain ink.
++ A field being filled, a title being suggested.
+- Anything a person wrote.
+M Return to ink when finished. >> the colour means "in progress", not "special"
+M Say what it is doing: "Setting priority", not "Thinking".
+N Use it on marketing headlines.
+A Announce the result once, not every word.
+E Generation fails => Restore the old value and offer Retry
+P generating | boolean | false
+T k-grad-ai-text
+
+# Message | AI | m | One turn in a conversation, from a person or from AI. | prompt-input, avatar
+S You: `--k-bg-soft` bubble, radius 12, right. AI: the AI tile, then plain text on the canvas.
+S Task mentions are live: name underlined, then the status pill.
++ Ask Kataaksh, team chat.
+- Long documents: create a doc and link it.
+M Answer first, then the details.
+M Link every claim to the task or doc it came from.
+S Show actions on hover: copy, retry, create task.
+A A list with `role="log"`. Name the author in each message.
+E Source was deleted => Say so next to the claim
+P from | you \| ai \| member | required
+T k-bg-soft k-r-card
+
+# Reasoning | AI | d | What AI looked at, folded away. | tool-call, message
+S One line: "Read 4 tasks and 1 doc", with a chevron. Opens to a list on a hairline.
++ Answers built from several sources.
+- Simple answers.
+M Keep it closed by default.
+M List real steps, in plain words.
+A A button with `aria-expanded`.
+E Still running => Show the current step with AI text
+P steps | Step[] | required
+T k-ink-2 k-line
+
+# Tool call | AI | d | One action AI took, and its result. | reasoning, agent-card
+S Row with icon, verb, object and status. Radius 8, hairline border.
+S Waiting for approval: two buttons inside the row.
++ Created a task, moved a date, sent a message.
+- Reading: use **Reasoning**.
+M Ask before anything others will see.
+M Offer Undo once it is done.
+A Announce the final state only.
+E Partly finished => Say what worked and what did not
+P state | running \| approval \| done \| failed | running
+T k-line k-r-control k-done-fill
+
+# Prompt input | AI | m | Where you ask. | textarea, message
+S White, radius 15, 1px `--k-line-strong`, 16px text. Tools on the left, ink send button on the right.
+S Focused: the border turns to the glance gradient.
+S **Framed:** a 6px `--k-grad-frame` around it, on the AI home page only.
+V Plain | Product | Panels, chat, comments to AI | 1px border, ring on focus
+V Framed | Product | The AI home page, once | A soft coloured frame around it
++ Ask Kataaksh, chat composer.
+- A comment on a task: use **Textarea**.
+M Enter sends, Shift + Enter adds a line.
+M Turn Send into Stop while answering.
+S Show the page it is looking at as a chip with a cross. Removed, it becomes "This page", to add it again.
+S Files sit above the text as chips. Three at most.
+S The microphone is beside Send. While it listens, seven bars move with the voice and Stop takes its place. The words appear in the field, to check before sending.
+M Ask before the first use of the microphone, and say what happens to the recording.
+N Send on its own when the person stops talking.
+A Label it "Ask Kataaksh".
+E Microphone refused or missing => Hide the bars, say how to allow it, keep the typed text
+E Sent while offline => Keep the text and retry
+P onSend | (text) => void | required
+P busy | boolean | false
+P framed | boolean | false
+T k-r-cta k-line-strong k-grad-glance k-grad-frame
+
+# Chat panel | AI | d | The conversation, docked beside the work. | prompt-input, message, resizable-panel
+S 380px wide, full height, hairline on the left. Header 44px: tabs on the left, New chat and Close on the right.
+S Two tabs: Chat, and Updates with a count of what is new.
+S Scrolled up, a round 32px button sits over the list: "Latest", or "2 new" when something arrived.
+V Docked | Product | 1280px and up | Beside the page, and people can resize it
+V Over the page | Product | 768 to 1279px | Same panel, pop shadow
+V Bottom sheet | Product | Phones | Full width, with a grab bar
++ Asking about the page you are on.
+- A long piece of work with AI: use the Ask page.
+M Follow new messages only when the list is already at the end. >> nobody should lose the line they were reading
+M Empty: two or three questions that fit this page.
+A The list is a `log`, and the keyboard can scroll it. Tabs move with the arrow keys.
+E AI is unavailable => Say so in one line, keep the old messages, and offer links to the same answers
+P tab | chat \| updates | chat
+P messages | Message[] | required
+T k-line k-bg-soft k-shadow-pop k-count
+
+# Result card | AI | d | A result inside an answer that people can use. | tool-call, decision-card, text-diff, step-plan
+S Outline card, radius 12, 14px. Title first, what it is about on the right, then the content, then actions on a hairline.
+V One record | Product | The answer is one thing | Name, status, owner, Open
+V Table | Product | The answer is rows | Up to five rows, then Download CSV
+V What would change | Product | Before AI changes several things | Old value, arrow, new value. The button says how many
+V Background work | Product | It takes over ten seconds | Progress, how much is done, Stop, and that people may leave
+V Not allowed | Product | A rule stops it | What it can't do, who can, and a button to ask them
+V Finished | Product | Something was made or changed | What was made, and Undo
++ Inside an answer, under one sentence that says the result.
+- A single yes or no on one action: **Tool call**. Edited text: **Text diff**. Several steps: **Step plan**. A score: **Score badge**. A trend: **Sparkline**.
+M Nothing changes until someone presses the button.
+M After it changes, the same card becomes the record of it, with Undo.
+N Put a card inside a card, or more than two under one answer.
+A Title is a heading. Progress is a `progressbar` with its numbers.
+E The download has cells that start with = + - or @ => Put an apostrophe in front, so a spreadsheet doesn't run them
+E The job fails halfway => Say how many were done, and offer Continue
+P title | ReactNode | required
+P meta | ReactNode | n/a
+P actions | ReactNode | n/a
+T k-line k-progress-fill k-done-fill k-amber-tx k-green-tx
+
+# Agent card | AI | d | An AI teammate: its job, its limits, its last run. | avatar, tool-call
+S Card with a square avatar, name, job in one line, last run, and on or off.
++ Setting up and reviewing agents.
+- A one-time question: use **Prompt input**.
+M State what it may change.
+M Show the last run and its result.
+N Give it a human photo. >> people must know it is software
+A The switch is labelled with the agent's name.
+E Failing repeatedly => Turn it off and tell the owner
+P name | string | required
+P scope | string | required
+P enabled | boolean | false
+T k-r-card k-plum-bg k-line
+
+# Calendar view | Work | d | Tasks on the days they are due. | date-picker, timeline, task-card
+S Seven columns, hairline grid, day number top left. Today's number sits in an ink circle.
+S Tasks are 22px chips: status icon and name on a light tint, two per day, then "+3".
++ Planning a month or a campaign.
+- Overlapping work over several days: use **Timeline**.
+M Open the full day from "+3".
+M Let people drag a chip to another day.
+N Colour whole days.
+A Real table with day names as headers. Offer the same data as a list.
+E Phone => Show a week as a list
+P tasks | Task[] | required
+P month | Date | today
+T k-line-soft k-ink k-blue-bg k-r-tag
+
+# Pricing card | Marketing | m | Plans side by side, with one that stands out. | comparison-table, help-term, segmented-control, accordion
+S Separate cards, radius 20, 16px apart, equal height. The recommended plan is night.
+S Order: name 20px/650, price 40px/650, unit 13px, button, then the feature list with ticks.
+S Monthly or yearly is the large **Segmented control**, at the top right, with the saving written above it.
+S When the period changes, the price morphs with Torph (`TextMorph`, 350ms): only the digits that differ move.
+S The yearly note opens in its own row, 350ms on real height, so all the cards grow with it.
+V Website | Website | The pricing page | Radius 20, 24px padding, price 40px, recommended plan in night with a pill tag after its name, the large pill toggle
+V Plans in settings | Product | Changing plan while signed in | Radius 12, 16px padding, price 26px, suggested plan with a 2px ink edge, the small toggle, and "Your plan" on the current one
++ The pricing page, and plans in settings.
+- A feature page. Link to pricing instead.
+- Keep the two looks apart. Night cards never go in settings.
+M In settings, start with the plan they are on and what they have used.
+M In settings, name the change on the button: "Upgrade to Team", "Your plan".
+S Feature list, top to bottom: the AI group (AI tile, bold name, indigo ticks), a full-width band on `--k-bg-soft` with "Everything in Solo, plus", then the rest with grey ticks.
+S A plus instead of a tick means an amount: "500 questions a month". The unit is `--k-ink-3`.
+S A line with more to say has an indigo dotted underline and opens a **Help term** panel.
+S Chips sit after the line: radius full, 12px/600. Green is what the extra is worth, indigo is a condition. The night card uses the dark tokens.
+S App tiles, 16px, after a line about apps.
+M Mark one plan at most.
+M Use one chip per line and two per card at most. >> when everything has a chip, none stands out
+M Dot only the lines that have a panel. Leave plain ones plain.
+N Put a price or a limit only inside a panel. >> people must see it without pointing
+M Put the tag right after the plan name, 10px away, on the same line. >> they are read as one thing: "Team, most teams"
+N Push the tag to the far corner of the card.
+M Start each list with "Everything in Core, plus".
+M Show what people pay and how often, beside the price.
+M Keep the buttons in line across plans while the height changes. A plan with no yearly note keeps an empty row.
+N Invent prices. >> `FACTS.md` has none, so previews use sample plans
+A Each plan is a section with its name as the heading.
+E More than four plans => Put the odd one in a row below
+E Mobile => Stack, recommended plan first
+P plans | Plan[] | required
+P featured | string | n/a
+T k-night k-line k-r-panel k-done-fill
+
+# Comparison table | Marketing | m | Plans or options, compared line by line. | pricing-card, table
+S Row label left, values centred, hairlines between rows. Your column sits on `--k-bg-soft` from top to bottom.
+S Yes is a tick, no is a dash. Group titles are 13px in `--k-ink-3`.
++ Below pricing, or on a comparison page.
+- Two plans that differ by three things: use **Before and after**.
+M Keep the header visible while scrolling.
+M Date any claim about another product, and link the source.
+N Mark the other side with red crosses.
+A Ticks and dashes carry hidden text: "Included", "Not included".
+E Mobile => Pick two columns to compare at a time
+P columns | string[] | required
+P rows | Row[] | required
+T k-bg-soft k-line-soft k-done-fill
+
+# Before and after | Marketing | m | Two short lists that show the change. | split-section, comparison-table
+S Two columns with one hairline between. Title 26px/650, four lines each. Left in `--k-ink-2`, right in ink.
++ Feature pages, once.
+- Attacking a competitor.
+M Pair the lines, so line two answers line two.
+S Put the button under the right column.
+A Two lists with their own headings.
+E Mobile => Stack, with the hairline between them
+P before, after | { title, items } | required
+T k-line k-ink-2 k-done-fill
+
+# Split section | Marketing | m | One point in words on one side, the proof on the other. | feature-card, before-and-after
+S Two equal halves on a vertical hairline. Title 40px/650, one short paragraph, optional small button.
+S The product crop fades out at the edge of the page. Sides swap on each row.
++ Explaining two or three capabilities in depth.
+- More than three in a row. Change the layout.
+M Line the text up with the middle of the visual.
+M Use a different piece of product in each row.
+N Repeat the same button in each row.
+A Text comes first in the source, whichever side it is on.
+E Under 1024px => Stack, text above visual
+P title | string | required
+P flip | boolean | false
+T k-line k-ink-2 k-section
+
+# Showcase tabs | Marketing | m | One panel that changes by team or use case. | segmented-control, split-section
+S A row of text tabs, the active one in a full-radius outline. Panel: `--k-bg-soft`, radius 20, copy left, product right.
+S On a change the words float up 16px and fade in over 350ms, the picture 50ms after them. The old content goes at once. The panel keeps its height.
+N Animate it on first load. >> nothing has changed yet
++ Several audiences, one product.
+- Content everyone needs to read. Hidden tabs get skipped.
+M Use three to six tabs, named after the person's job.
+N Change tabs automatically.
+A `tablist` with arrow keys. The panel is labelled by its tab.
+E Mobile => The tabs scroll sideways
+P items | ShowcaseItem[] | required
+T k-bg-soft k-indigo k-r-panel k-r-full
+
+# Icon list | Marketing | m | Smaller features, each in a name and a line. | app-grid, feature-card
+S Three columns, 40px gaps, no boxes. 20px icon left, 14px/600 name, 14px line in `--k-ink-2`.
++ "Plus everything else" near the end of a page.
+- The main features: use **Split section**.
+M Keep it to six or nine items, so rows stay full.
+N Put the icons in tinted squares.
+A A list. Icons are hidden from screen readers.
+E Mobile => One column, icon still on the left
+P items | { icon, title, text }[] | required
+T k-ink k-ink-2
+
+# Integration list | Marketing | m | Tools that connect, easy to search. | icon-list, filter-bar
+S Search and categories on top, then a two or three column list. 40px tile, 14px/600 name, one line of text.
++ An integrations page.
+- Until there are real integrations. `FACTS.md` has none.
+M Say what connecting does: "Turn a message into a task".
+M Show the official logo, unchanged. While planning, use a plain icon tile, never an empty box.
+A The search field is labelled, and the number of results is announced.
+E No match => "No match for figma", with Show all
+P items | Integration[] | required
+T k-ink-2 k-line k-r-control
+
+# Stats band | Marketing | m | Three results in large type. | stat, testimonial
+S Night, radius 20. Title 24–30px left, hairline, then three numbers at 56px/700 with one line each.
+S Each number counts up once, in 1.1s, when the band comes into view.
++ When the numbers are real and have a source.
+- Before that. Leave the section out.
+M Give each number its source and date.
+N Count up again when people scroll back.
+A Screen readers get the final number, never the counting. Reduced motion shows it at once.
+E Only one good number => Put it in a sentence
+P items | { value, unit, label }[] | required
+T k-night k-night-line k-night-ink-2
+
+# Steps | Marketing | d | How to get from nothing to working, in order. | split-section, timeline
+S Three or four columns under one hairline. The number is 14px/600 in `--k-ink-3`, title 18px/650, one sentence.
++ Setup, moving from another tool, a process with a real order.
+- Features that have no order: use **Icon list**.
+M Start each title with a verb.
+S Say how long it takes, if that is known.
+A An ordered list.
+E Mobile => Vertical, with the line on the left
+P items | { title, text }[] | required
+T k-line k-ink-3
+
+# Accordion | Marketing | m | Questions that open to show an answer. | pricing-card, tabs
+S Rows with hairlines between, 16px/500 question, chevron right, 20px padding. The answer is 15px in `--k-ink-2`.
+S Opens on its real height in 250ms with Motion (`Fold`). The chevron turns 180 degrees with it (`Turn`).
+S Opens in 250ms. The chevron turns half way round.
++ Questions at the end of pricing and comparison pages.
+- Content most people need. Show it.
+M Write the question the way people ask it.
+M Answer in the first sentence.
+S Open the first one by default.
+A Buttons inside headings, with `aria-expanded` and `aria-controls`.
+E Link to one question => Open it and scroll to it
+P items | { q, a }[] | required
+T k-line k-ink-2 k-ease-out
+
+# Resource card | Marketing | m | An article, template or customer story. | card
+S 20px padding on all sides, radius 12, no border and no background at rest. Cards sit 30px apart: one per row on a phone, then two, then three.
+S Cover 5:4, radius 12, hairline, with its picture centred. 28px below it comes the topic: Sometype Mono 500, 16/24, capitals, `--k-indigo`.
+S 6px below, the title in **Inter** 500, 16/22, -2% tracking, two lines at most. Not Plus Jakarta: this is a list to scan, not a headline.
+S 20px below, the author: 34px avatar, name 13px/600 in ink. "6 min read" is on the right, 13px/500 in `--k-indigo`.
+S On hover, `--k-bg-hover` fills the card in 200ms. Nothing moves and no border changes.
++ Blog, templates, guides.
+- Features: use **Feature card**.
+M Cover art comes from the system: a wash and one crop of product. Six crops exist: tasks, plan, doc, chart, board, chat.
+M Neighbouring covers differ in both wash and crop.
+M Keep the author row at the bottom of the card, so it lines up across a row. >> titles run to one line or two
+A One link per card, on the title. It covers the whole card, hover area included.
+E No cover => A wash in the category's hue
+P title, href | string | required
+P meta | string | n/a
+T k-bg-hover k-r-card k-indigo k-font-mono k-wash-indigo
+
+# Contact form | Marketing | m | Asks for a reply, with as few fields as possible. | field, input
+S `--k-bg-soft` panel, radius 20, 32px padding. Fields 40px, 16px gaps, full-width primary button.
++ Contact, demo request, waitlist.
+- Sign up: ask for an email only.
+M Ask for four fields or fewer.
+M Say what happens next: "We reply within a day", if that is true.
+S After sending, swap the form for a confirmation in the same place.
+N Clear the form when there is an error.
+A On submit with errors, focus moves to the first one.
+E Server error => Keep everything typed and show an **Alert**
+P onSubmit | (values) => Promise | required
+T k-bg-soft k-r-panel k-line-strong
+
+# Cookie notice | Marketing | d | Asks about tracking, without blocking the page. | toast, dialog
+S White card bottom left, 360px, radius 12, pop shadow. One sentence and two equal buttons.
++ Only if the site uses optional cookies.
+- Sites with only essential cookies.
+M Make Reject and Accept the same size and style.
+N Load trackers before an answer.
+A `role="region"` with a label. It does not trap focus.
+E Choice changed later => Link to it from the footer
+P onChoice | (ok: boolean) => void | required
+T k-r-card k-shadow-pop
+
+# Multi-select | Inputs | d | Picks several people or labels from a known list. | combobox, tag-input, select
+S Looks like a select, 40px. Shows a small stack and a count: "3 people".
+S The list has a search field, a checkbox on each row and Clear all at the bottom.
++ Watchers, reviewers, filters with many values.
+- Values people make up: use **Tag input**.
+M Keep the list open while people pick.
+M Show the name when one is picked, the count when there are more.
+A The trigger is named by the label and the current value. Each row says whether it is selected.
+E Nobody picked => "Nobody yet", in `--k-ink-3`
+P options | Person[] | required
+P value | string[] | []
+T k-line-strong k-bg-raise k-blue
+
+# Tag input | Inputs | d | Type a label, press Enter, and it becomes a chip. | multi-select, tag, input
+S 40px field that grows. Chips 24px, radius 6, `--k-bg-mute`, with a remove button.
+S Labels used before sit under the field as dashed buttons.
++ Labels, keywords, email addresses.
+- A fixed list: use **Multi-select**.
+M Add on Enter, on a comma and on leaving the field, so nothing typed is lost.
+M Backspace in an empty field removes the last chip.
+N Add the same label twice.
+A Each remove button names its label. Changes are announced.
+E Pasted list => Split on commas into chips
+P value | string[] | []
+P suggestions | string[] | []
+T k-bg-mute k-line-strong k-blue
+
+# Date range picker | Inputs | d | Picks a start and an end. | date-picker, popover, filter-bar
+S Outline button with the range in tabular figures. The panel has presets on top, a calendar, then the number of days.
++ Reports, sprints, filters.
+- A single due date: use **Date picker**.
+M Offer the ranges people ask for: this week, next week, this month.
+M Show the length once both ends are set.
+A Days are buttons with full dates. The length is announced.
+E Only a start is picked => "16 Dec – pick an end"
+P value | { from, to } | n/a
+T k-line k-bg-raise k-shadow-pop
+
+# Range input | Inputs | d | A lowest and a highest number, with shortcuts. | slider, filter-bar, field
+S Two 40px fields side by side, "From" and "To" inside them, the unit at the end. Presets below.
++ Estimates, prices, sizes.
+- A rough amount: use **Slider**.
+M Let either end stay empty.
+M Say what is wrong in plain words: "From" is larger than "To".
+A A fieldset with a legend. The error is linked to both fields.
+E Both empty => Any value
+P min, max | number | n/a
+P presets | Preset[] | []
+T k-line-strong k-blue k-red-tx
+
+# Code input | Inputs | d | Six digits from an email or an app. | input, field
+S Six boxes, 40 by 48, radius 8, 20px/600 figures, with a gap in the middle. The active box has the blue ring.
++ Sign in, confirming a change.
+- Passwords or long keys: use **Input**.
+M Build it as one real field over drawn boxes. >> paste, autofill and screen readers then work as they should
+M Check the code as soon as the last digit is in.
+S Offer "Send a new code" after 30 seconds.
+A One labelled field with `autocomplete="one-time-code"`.
+E Wrong code => Keep the digits, say so under the field and select them
+P length | number | 6
+P onDone | (code) => void | required
+T k-line-strong k-blue k-bg-raise
+
+# File upload | Inputs | d | Drop files, or choose them, and watch them arrive. | progress, field, button
+S Dashed area, radius 12, icon and two lines. It turns blue while a file is over it.
+S Each file is a row: icon, name, size or progress, remove.
++ Attachments, imports.
+- A profile photo: use an avatar with an Edit button.
+M State the limit before people pick a file.
+M Keep the failed file in the list, with the reason and the fix.
+A The area is a button, so the keyboard works. Progress is announced.
+E Too big => "Over 10 MB. Try a smaller file."
+P max | number (bytes) | required
+P accept | string | n/a
+T k-ink-disabled k-blue-bg k-blue k-progress-fill k-red-tx
+
+# Rich text editor | Inputs | d | Writes docs and long comments with light formatting. | textarea, dropdown-menu
+S Frame radius 12, a row of icon buttons, then the page at 15px with 1.65 line height.
++ Docs, task descriptions.
+- A short comment: use **Textarea**.
+M Build on Tiptap. >> selection, undo, paste and phones are years of work
+M Support Markdown shortcuts: `#`, `-`, `1.`, `**`.
+S Seven tools at most. The rest goes in a slash menu.
+N Offer font sizes or text colours.
+A The toolbar buttons are labelled and report pressed. The page is a labelled textbox.
+E Paste from a document => Keep headings, lists and links, drop the styling
+P content | string | n/a
+P onChange | (json) => void | required
+T k-line k-bg-raise k-bg-mute
+
+# Rule builder | Inputs | d | An automation written as one sentence. | select, status-pill, switch
+S 15px sentence with 32px selects inside it. Below a hairline: how often it would have run.
++ Automations, routing, alerts.
+- Rules with many branches: use steps on a canvas.
+M Read aloud, it must be a correct sentence.
+M Show what it would have done last week before it is turned on.
+A Every select has its own label, such as Status, Action, Person.
+E It would run on hundreds of tasks => Say the number and ask before turning it on
+P trigger, action | Rule | required
+T k-line k-line-strong k-ink-2
+
+# Message template | Inputs | d | A message with blanks that fill in for each person. | rich-text-editor, textarea, rule-builder
+S An editor with the blanks as chips: mono, 13px, `--k-indigo-tx` on `--k-indigo-bg`. Buttons to add one sit on a row below.
+S One button switches to the message with real values in it.
++ Reminders, invitations, replies sent to many people.
+- One message to one person: use **Textarea**.
+M A chip moves and deletes as one piece. Nobody types brackets.
+M Show it filled in before it is sent.
+A The editor is a labelled textbox. Chips are read as their name.
+E A person has no value for a blank => Ask for a fallback, such as "there" for a first name
+E Text pasted with {brackets} => Turn known names into chips, leave the rest as text
+P blanks | string[] | required
+P onChange | (value) => void | required
+T k-indigo k-indigo-bg k-line-strong
+
+# Generated form | Inputs | d | A settings form drawn from a description of its fields. | field, rule-builder, accordion
+S One column, 480px. Groups are cards that fold. Lists have a bin on each row and "Add a person" below.
+S Right of each label: where the value comes from. "From the workspace" in grey, or "Changed here" in indigo with a reset.
+S A button swaps the form for JSON, and back.
++ Settings that differ by plug-in, template or team.
+- A form you know in advance: lay it out by hand. It will read better.
+M Reset puts back the value from above, not an empty field.
+M Check JSON while people type, and say which setting is wrong.
+N Leave JSON mode while there is an error. >> the form can't show what it can't read
+N Nest more than two levels.
+A Every field has a label, and reset names its field.
+E An unknown field type => Show it as read-only text, with a link to JSON
+P fields | Spec[] | required
+P value, inherited | object | required
+P onChange | (value) => void | required
+T k-indigo k-line k-red-tx
+
+# Option card | Selection | d | A choice that needs a sentence to explain it. | radio-group, card
+S Full-width card, radius 12, 16px padding. Title 14px/600, one line below, radio on the left.
+S Selected: ink border and `--k-bg-soft`.
++ Plan type, privacy, kind of list.
+- Short labels: use **Radio group**.
+M Two to four options, with one already picked.
+M Say what each choice leads to, not what it is called.
+A Real radio inputs. The whole card is the label.
+E An option is not available => Keep it, and give the reason in its line
+P options | Option[] | required
+T k-ink k-bg-soft k-line
+
+# Score badge | Display | d | One score out of 100, and why. | stat, popover, badge
+S Circle 36, 44 or 56px, 600 weight, tint and text from the status pairs: green from 70, amber from 40, red below.
+S Pressing it opens the parts of the score, each with its own bar.
++ Readiness, quality, fit.
+- Counts: use **Badge** or **Stat**.
+M Always let people see how the score was made.
+M Show unknown as a dashed circle with "?". >> zero and unknown are different facts
+N Use it for a person's performance.
+A The button says "Readiness 72 of 100. See why".
+E One part is missing => List it as Unknown and leave it out of the total
+P score | number \| null | required
+P parts | Part[] | required
+T k-green-bg k-green-tx k-amber-bg k-amber-tx k-red-bg k-red-tx
+
+# Key facts | Display | d | Field names and their values, in two columns. | split-view, sheet, task-row
+S Names 110px wide in `--k-ink-2`, values in ink, 12px between rows, 14px text.
++ The top of a task, a person, an order.
+- Comparing several items: use **Table**.
+M Keep the same order on every item.
+M Say "Not set" when a value is empty. Do not hide the row.
+A A description list: `dl`, `dt`, `dd`.
+E Long value => Wrap under itself, not under the name
+P items | { name, value }[] | required
+T k-ink-2 k-ink-3
+
+# Help term | Display | m | A word people may not know, explained where it stands. | tooltip, popover
+S Dotted underline, 4px below the word. The panel grows from the word it explains.
+V In a sentence | Product | A word people may not know | Underline in `--k-ink-faint`, a 256px panel with one or two sentences, opens on press
+V In a plan | Website | A feature line on a pricing card or comparison table | Underline in `--k-indigo`, a 320px panel in the dark tokens in both themes, radius 12, 16px padding. Title, up to five ticked points, then a 13px footnote above a hairline. Opens on hover after 120ms, and on press
+V With a moving picture | Website | The one feature that is easier to show than to tell | The plan panel, with a 164px picture or short muted video on top. It plays once in under five seconds and rests on the result
++ Your own product words: blocker, space, point.
+- Words everyone knows.
+M Open on press as well as on hover, so it works on a phone and from the keyboard.
+M With reduced motion, show the last frame.
+M Use one moving picture per card at most.
+S Mark a term once per page.
+N Put an action inside it.
+A A button inside the sentence, so the keyboard can reach it.
+E The explanation doesn't fit the panel => Link to the docs page
+P term | string | required
+P children | ReactNode | required
+T k-ink-faint k-shadow-pop
+
+# Data table | Work | d | Rows you can sort, resize, hide, edit and select. | table, task-list, bulk-action-bar
+S 40px rows, 13px headers, hairlines between rows. The sorted header is ink and has an arrow.
+S Selected rows use `--k-indigo-bg`. The drag line between headers turns blue.
++ Dense work lists, admin pages.
+- Reading only: use **Table**.
+M Sorting goes up, down, then off.
+M Edit in place: Enter saves, Escape cancels.
+M Keep the name column. All others can be hidden.
+S Save each person's columns and widths.
+A `aria-sort` on headers. Columns resize with arrow keys. Sideways scroll sits in a labelled region.
+E Thousands of rows => Draw only the visible ones, with TanStack Table and Virtual
+P rows, columns | T[], Column[] | required
+P onEdit | (id, patch) => void | required
+T k-line-soft k-indigo-bg k-blue k-bg-soft
+
+# Bulk action bar | Work | d | Actions for everything that is ticked. | data-table, task-list, toast
+S Floats at the bottom of the list: ink in both themes, radius 12. Count first, then two to four actions, then clear.
+S The count morphs with Torph as rows are ticked.
+S It rises 12px in 200ms when the first row is ticked.
++ Any list with checkboxes.
+- One row: use its own menu.
+M Offer Undo after every bulk change.
+M Keep its 44px row under the list at all times, empty or not. >> nothing jumps when the bar comes or goes
+N Cover the last row.
+A A toolbar with a name. The count is announced.
+E Selection runs past this page => "3 here, 48 in all. Select all 48"
+P count | number | required
+P actions | Action[] | required
+T k-shadow-pop
+
+# Saved views | Work | d | A set of filters people come back to. | filter-bar, view-tabs
+S A row of 32px pills that scrolls sideways. The current one is filled ink. An orange dot means it has changed.
++ Mine, late, due this week.
+- Switching from list to board: use **View tabs**.
+M Start with two or three that are useful on day one.
+M Name a view in place, without a dialog.
+A Each pill reports pressed. "Changed" is read out with the name.
+E Nothing matches => Keep the view selected and show the empty state
+P views | View[] | required
+T k-ink k-on-ink k-bg-mute k-orange
+
+# Sortable list | Work | d | Items people put in their own order. | task-list, board
+S 44px rows, 6px apart, with a grip on the left. The held row lifts with `--k-shadow-pop` and grows by 2%.
++ Priorities, steps, columns.
+- Order that follows a rule: sort it for them.
+M Only the grip starts a drag, so the page still scrolls on a phone.
+M Give the same power to the keyboard: up and down on the grip.
+A The grip says the name and position: "Draw the frame, position 2 of 4". The new order is announced.
+E Saving fails => Put the row back and say so in a toast
+P items | T[] | required
+P onReorder | (items) => void | required
+T k-line k-shadow-pop k-ink-3
+
+# Tree | Work | d | Spaces, folders and lists, opened level by level. | sidebar, breadcrumb
+S 32px rows, 18px per level, a chevron that turns, then icon and name. Selected: `--k-bg-select`.
+S Rows open and close on their height in 200ms. The chevron turns 90 degrees.
++ Picking where something lives.
+- Two levels: use grouped items in the **Sidebar**.
+M Remember what was open.
+S Three levels at most.
+A `tree` and `treeitem` with levels. Right opens, left closes, up and down move.
+E A folder is empty => Show "Empty" one level in
+P nodes | Node[] | required
+T k-bg-select k-bg-mute k-ink-2
+
+# Split view | Work | d | A list on one side, the picked item on the other. | sheet, task-list, key-facts
+S List 260px, hairline, then the detail with 24px padding.
+S In a narrow space it shows one side at a time, with "Back to the list".
++ Inbox, review queues, support.
+- A quick look: use **Sheet**.
+M Keep the list's scroll position when the item changes.
+M Put the open item in the URL.
+A The open row has `aria-current`. The detail is a region named after the item.
+E The item is gone => Say so in the detail and keep the list
+P items | T[] | required
+T k-line k-bg-select k-bg-mute
+
+# Decision card | Work | d | One suggestion, the reason, and a yes or no. | agent-card, toast, tool-call
+S Outline card, radius 12. What will happen, why, where it comes from. Dismiss, then Approve.
+S The card closes on its real height once answered.
++ Agent suggestions, approvals, requests for access.
+- News that needs no answer: use a notification.
+M Write the title as the action: "Move the demo recording to Thursday".
+M Always give a reason and a source.
+M Offer Undo after either answer.
+A A list. After an answer, the toast says what changed.
+E Someone else answered first => "Approved by Meera, 9:41"
+P title, reason, source | string | required
+P onApprove, onDismiss | () => void | required
+T k-line k-ink-2 k-ink-3
+
+# Locked state | Feedback | d | You can't do this, and who can. | empty-state, dialog
+S Centred, 320px. Lock in a 40px tile, a title, one line, one outline button.
++ A page or setting someone may see but not change.
+- Something that does not exist: use **Empty state**.
+M Name who can help, and offer to ask them.
+N Hide the page. >> people think it is broken
+A The title is a heading. The button names the person.
+E Already asked => "You asked Meera on Tuesday"
+P title, owner | string | required
+T k-bg-mute k-ink-2
+
+# Save status | Feedback | d | Says whether the work is safe. | toast, textarea
+S 13px in `--k-ink-3` beside the title. "Saving", "Saved", or "Offline, kept on this device".
+S The words morph with Torph. The tick pops in from half size.
+V Saving | Product | While people work | One word beside the title
+V Draft came back | Product | Someone returns to an unfinished form | A `--k-blue-bg` line above the field: "Your draft from yesterday is back", with Start over. After that, Bring it back
++ Docs, notes, settings that save by themselves.
+- Forms with a button: use a **Toast**.
+M Say Saved only when the server has it.
+M Wait for a pause in typing, around a second.
+A A polite status, so typing is not interrupted.
+E Saving keeps failing => Change it to an **Alert** with Copy my text
+P state | saved \| saving \| offline | saved
+T k-ink-3
+
+# Tour | Overlays | d | Points at a few things on a new screen. | popover, tooltip, stepper
+S Page dimmed to 45%, a blue ring that moves from one part to the next in 300ms, and a 280px card.
+S The card has a title, one line, "1 of 3", Skip and Next.
++ After a big change, or on first use when asked.
+- Explaining a screen that is hard to use. Fix the screen.
+M Three stops at most.
+M Let people start it: "Show me around".
+N Open it on its own more than once.
+A Focus moves to the card. Escape ends it and returns focus.
+E The part is off screen => Scroll to it first
+P steps | { target, title, text }[] | required
+T k-blue k-bg-raise k-shadow-pop
+
+# Context menu | Overlays | d | Right-click, or press and hold, for actions on one thing. | dropdown-menu, icon-button
+S Same look as **Dropdown menu**, opened at the pointer.
++ Rows, cards and files in the product.
+- Websites. People expect the browser's own menu there.
+M Everything in it is also in a visible menu. >> many people never right-click
+M Put delete last, after a line, in red.
+A Opens with Shift+F10 too. Arrow keys move, Escape closes.
+E Several rows are selected => The actions apply to all, and say so
+P items | Item[] | required
+T k-bg-raise k-bg-mute k-shadow-pop k-red-tx
+
+# Bottom sheet | Overlays | d | A menu or short task at the thumb, on a phone. | sheet, dropdown-menu, bottom-bar
+S Rises from the bottom, top corners 20, small grab bar, 48px rows with 16px text.
++ Pickers and menus under 640px.
+- Wide screens: use **Dropdown menu** or **Popover**.
+M Leave part of the page visible above it.
+M Keep clear of the phone's home bar.
+A A dialog with a title. Focus stays inside, Escape and a tap outside close it.
+E Long content => Stop at 85% of the height and scroll inside
+P title | string | required
+T k-bg-raise k-line-strong
+
+# Stepper | Navigation | d | Where you are in a setup with a few steps. | steps, progress
+S 24px circles joined by hairlines. Done is a green tick, current is ink, next is grey.
+S On a phone only the current step shows its name.
++ First setup, import.
+- Two steps or fewer: use one page.
+M Three to five steps, each with a short name.
+M Keep what people typed when they go back.
+A An ordered list. The current step has `aria-current="step"`.
+E A step can be skipped => Say "Optional" beside its name
+P steps | string[] | required
+P current | number | 0
+T k-done-solid k-ink k-on-ink k-bg-mute
+
+# Section nav | Navigation | d | Jumps within a long page and shows where you are. | tabs, sidebar
+S Sticky row, 44px, with a 2px ink line that slides to the section in view.
++ Settings, long docs, terms.
+- Switching content: use **Tabs**.
+M Update it as people scroll, and light up the last one at the end of the page.
+M Link to each section, so it can be shared.
+A A `nav` with `aria-current="location"`.
+E More than seven sections => Put it on the side as a list
+P sections | { id, label }[] | required
+T k-ink k-ink-2 k-line k-bg
+
+# Bottom bar | Navigation | d | The main places in the app, on a phone. | app-rail, sidebar, bottom-sheet
+S 56px high plus the home bar area. Five equal items: 20px icon, 11px label. The AI tile sits in the middle and opens Ask.
++ The product under 768px.
+- Websites: use the menu in the **Navbar**.
+M Always show the labels.
+M Pressing the current item scrolls to the top.
+A A `nav` with `aria-current="page"`. Unread counts are read out.
+E The keyboard is open => Hide the bar
+P items | NavItem[] | required
+T k-ink k-ink-3 k-bg-raise k-line
+
+# Theme toggle | Navigation | d | Switches between light and dark. | switch, navbar
+S 60 by 32 track with a sliding thumb that holds a sun or a moon. An icon button is enough in a top bar.
++ App header, settings, docs.
+- A campaign page with its own look.
+M Follow the device until the person chooses. Then remember it.
+M Set the class before the page is drawn. >> otherwise it flashes white
+S In settings, offer three: Light, Dark, Same as device.
+A A switch named "Dark theme".
+E Storage is blocked => Follow the device
+P value | light \| dark \| system | system
+T k-bg-mute k-thumb k-shadow-raise
+
+# Activity feed | Data | d | Who changed what, and when. | message, task-row
+S 23px avatars joined by a hairline. Name in 14px/500, the change in `--k-ink-2`, time on the right.
++ The end of a task, an audit page.
+- Conversation: use **Message**.
+M Show the new value as it looks elsewhere: a status is a pill.
+M Join small changes by one person in a few minutes.
+A An ordered list. Times have a full date.
+E An agent made the change => Square avatar, and a link to its run
+P items | Event[] | required
+T k-line k-ink-2 k-ink-3
+
+# Meter | Data | d | How much of a limit is used. | progress, stat
+S 8px bar, radius full. Ink up to 85%, amber above that, red once over.
+S The bar grows with Motion. The number beside it morphs with Torph.
+S Over the limit, a line marks where the limit was. The text says "9h over".
++ Hours, storage, budget, seats.
+- Work getting done: use **Progress**.
+M Show both numbers in words.
+M Say over or near in text too, not only in colour.
+A `role="meter"` with a spoken value: "29 of 32h".
+E No limit => Show the amount only, without a bar
+P value, max | number | required
+P unit | string | n/a
+T k-ink-2 k-high k-blocked-fill k-bg-mute
+
+# Funnel table | Data | d | How many go on at each step, and where most are lost. | table, chart, stat
+S A table: step, bar, count, share that went on. Bars 20px high, one colour, all starting at the left edge.
+S The step that loses most has its share in 600 weight, and one sentence below names it.
++ Sign up, hiring, sales, bug fixing.
+- Steps people can skip or repeat: use a **Chart** or a count for each.
+M Compare with the step before, and say so in the header.
+N Draw a tapering funnel. >> its area doesn't match the numbers
+A A real table. The bars are hidden from screen readers, because the numbers say the same.
+E Phone => Drop the bars, keep the numbers
+E A step has none => Show 0 and 0%, and leave the later steps empty
+P steps | { name, count }[] | required
+T k-indigo k-bg-soft k-line-soft
+
+# Text diff | Data | d | What changed between two versions of a text. | rich-text-editor, message
+S Removed words on red tint with a line through, added words on green tint. Word counts on top.
++ AI edits before they are accepted, doc history.
+- Code: use a line diff.
+M Compare whole words, not letters.
+M Put Accept and Reject beside it when the change is not made yet.
+A `del` and `ins`, with "Removed" and "Added" for screen readers.
+E Nearly everything changed => Show the two versions side by side
+P before, after | string | required
+T k-red-bg k-red-tx k-green-bg k-green-tx
+
+# Sparkline | Data | d | The direction of a number, without axes. | stat, chart
+S 96 by 28, 1.5px line in `--k-ink-faint`, indigo dot on the last point.
++ Beside a stat, in a table cell.
+- Reading exact values: use **Chart**.
+M Always put the current number next to it.
+N Fill the area or add a gradient.
+A One image with a label that lists the values.
+E Fewer than four points => Leave it out
+P data | number[] | required
+T k-ink-faint k-indigo
+
+# Source chip | AI | d | The place an answer came from. | message, reasoning
+S 18px square, 11px/600 number, `--k-bg-mute`, right after the sentence.
+S Opens a 288px card 6px below the number, centred on it, growing out of it. With no room below, it opens above.
++ Every fact in an AI answer.
+- General advice with no source. Say that instead.
+M Link to the exact task, message or page.
+M Say when it was checked.
+N Show a source the answer did not use.
+A A button: "Source 1: Legal sign-off on terms".
+E The reader has no access => "A private list", with Ask for access
+P n | number | required
+P source | Source | required
+T k-bg-mute k-bg-press k-ink-2
+
+# Source panel | AI | d | The exact passage an answer stands on. | source-chip, sheet
+S A sheet on the right, 400px. Name, kind and when it changed, then the text with the passage marked in `--k-amber-bg`.
+S Below it, one line on whether it still holds: green when it says the same, amber when it is old or says something else.
++ Checking an answer before acting on it.
+- A quick look at what a source is: use **Source chip**, which opens a small card.
+M Show a sentence before and after the passage. >> a line without its surroundings can mislead
+M Let people go to the next source without closing.
+N Mark text that the answer didn't use.
+A Focus moves in, Escape closes, and focus returns to the number that was pressed. The passage is a `mark`.
+E The source changed since the answer => Show both dates, and offer Ask again
+P sources | Source[] | required
+T k-amber-bg k-green-bg k-green-tx k-line
+
+# Message actions | AI | d | Copy, rate or repeat an answer. | message, toast
+S Four icon buttons under the answer: copy, good, bad, again.
+S "Bad answer" asks one question with three short answers.
++ Under every finished AI answer.
+- While it is still writing: show Stop.
+M Ask for the reason only after a bad rating, and make it one press.
+N Ask people to rate.
+A Rating buttons report pressed. Copying is announced.
+E Copy is blocked => Select the text so people can copy it
+P onRate | (up \| down, reason?) => void | required
+T k-ink-2 k-bg-mute
+
+# Step plan | AI | d | What an agent will do, shown before and while it does it. | tool-call, decision-card, agent-card
+S Outline card. Each step has an icon, a sentence and a state: Working, Done, Needs your OK.
+S Icons: dashed ring for waiting, spinning loading ring for Working, tick for Done, half disc for Needs your OK.
++ Work that takes several steps or changes things.
+- One quick action: use **Tool call**.
+M Show the plan first, with Start.
+M Always offer Stop while it runs.
+M Ask before anything others will see.
+A An ordered list. State is written, not only coloured.
+E A step fails => Stop there, say why, offer Retry from that step
+P steps | Step[] | required
+T k-line k-progress-fill k-ink-3
+
+# Slash menu | AI | d | Commands, found by typing / in the prompt. | prompt-input, command
+S Opens above the field. 40px rows: icon, command in 500 weight, what it does in `--k-ink-2`.
++ Prompt input, rich text editor.
+- The only way to do something.
+M Filter as people type. Enter or Tab picks.
+S Six commands at most before typing.
+A A combobox with a listbox. Focus stays in the field.
+E No match => Close, and treat it as normal text
+P commands | Command[] | required
+T k-bg-raise k-bg-mute k-shadow-pop
+
+# Bento grid | Marketing | m | Four features as tiles of different widths, each with working UI. | feature-card, app-grid, split-section
+S Five columns: 3 and 2, then 2 and 3. Gap 16, radius 20, `--k-bg-soft`, no border.
+S Title 18px/650 and one sentence on top. The product is cut off by the lower right edge.
++ The middle of a feature page.
+- Features of equal weight: use **Icon list**.
+M Show a different part of the product in each tile.
+M Keep it at four tiles. Two rows are enough.
+N Give each tile its own colour.
+A Tiles are articles with headings. The demos are hidden from screen readers.
+E Under 768px => One column, all the same height
+P items | Tile[] | required
+T k-bg-soft k-line k-ink-2
+
+# Newsletter form | Marketing | m | One field for an email address. | contact-form, field, cta-banner
+V In the text | Website | Inside or under an article | Title, one line, field and button
+V Banner | Website | The end of a blog or a guide | Soft ground, words left, the product tilted on the right and fading out behind the field. Words only on phones
+S Title 24–30px, one line, then field and button on one row, 40px high.
++ Blog, guides, the end of an article.
+- Pop-ups.
+M Say what comes, and how often.
+M Replace the form with what happens next: "Check your inbox to confirm".
+A The field is labelled. The error is linked and read out.
+E Already subscribed => Show the same confirmation
+P onSubscribe | (email) => Promise | required
+T k-line-strong k-blue k-red-tx k-green-bg k-green-tx
+
+# Media frame | Marketing | m | A video or recording that waits to be played. | split-section, story-snapshot
+S 16:9, radius 20, black with one glow at the bottom. White 64px play button, title and length below.
++ A product tour, a customer film.
+- A loop of five seconds: play it without controls, muted.
+M Load the video only after the press.
+M Show the length before people press play.
+N Start sound by itself.
+A The button says what will play. Captions are always there.
+E Video is blocked => Show the cover with a link
+P src, title, length | string | required
+T k-ink-3
+
+# Story snapshot | Marketing | m | A customer story at a glance: what happened, and three results. | testimonial, stats-band, resource-card
+S Story on the left, results on the right between hairlines. Numbers 28px/700.
++ The top of a customer story.
+- Before there is a real customer. `FACTS.md` has none.
+M Give each result its source and period.
+M Include what went wrong. >> it is why people believe the rest
+A Results are a description list.
+E Only one result => Put it in the first sentence
+P story, results | string, Result[] | required
+T k-line k-ink-2
+
+# Listing rows | Marketing | m | Events, webinars or jobs, one per line. | resource-card, filter-bar, task-row
+S Date or team on the left, title 16px/600, one line of detail, arrow on the right. Hairlines between rows.
+S Filters are pills above the list.
++ Webinars, events, careers, news.
+- Things people choose by looks: use **Resource card**.
+M The whole row is one link.
+M Show the time zone for anything online.
+A A list. Filters report pressed.
+E Nothing coming up => Say so, and link to recordings
+P items | Listing[] | required
+T k-line k-ink-2 k-ink-3
+
+# App icon | Display | m | A product or view as a small coloured tile with a filled shape. | mega-menu, view-tabs, icon-list, integration-list
+S **App tile:** 20px, radius 5, one solid `--k-app-*` colour, white filled shape at about 55% of the tile. 24px in large menus.
+S **Soft tile:** 44px, radius 12, tag tint, shape in the matching tag text colour at 22px.
+S **Neutral tile:** the same on `--k-bg-mute`, shape in ink.
+S **Cluster:** three tiny tiles and a grey plus, for "all of these".
+S Docs, calendar, forms and wiki get a tile shaped like the thing itself.
+V App tile | Both | Menus, view tabs, sidebar | 16 to 32px, solid colour, white shape
+V Soft tile | Both | Feature lists, featured links, early access | 40 to 48px, pale tint, coloured shape
+V Neutral tile | Both | Where the page has enough colour | Grey tint, ink shape
+V Cluster | Website | "All features" | Three tiny tiles and a plus
++ Products, views and spaces, next to their name.
+- Actions such as search or copy: use a plain **Lucide** icon.
+- Status: use **Status pill**.
+M Give each product one colour and one shape, and keep both everywhere.
+M Amber is the only tile with a dark shape. >> white on amber is 1.6:1
+M Use one variant per list.
+S Keep neighbours in a column different in colour.
+N Use gradients, shadows, outlines or two colours on an app tile.
+N Put a Lucide outline on a solid tile. >> thin lines get lost at 20px
+A Decorative. The name beside it is the label. Alone, the link needs an `aria-label`.
+E A product has no icon yet => Use the neutral tile with its first letter
+P name | AppName | required
+P size | number | 20
+P variant | tile \| soft \| neutral \| cluster | tile
+T k-app-green k-app-teal k-app-blue k-app-indigo k-app-violet k-app-plum k-app-pink k-app-red k-app-orange k-app-amber k-app-gray
+
+# Expandable chip | Marketing | m | A short name that opens into two lines of detail. | accordion, icon-list, tag
+S Closed: 38px, full radius, `--k-bg-soft`, 15px/500, a 16px circled plus on the right. Hover: `--k-bg-mute` in 200ms.
+S Open: grows to 330px with radius 19, text in `--k-ink-2`. The plus turns into a cross. One spring, 400ms.
++ Four to eight small points around one picture.
+- Questions and answers: use **Accordion**.
+- Labels on a task: use **Tag**.
+M Open one at a time.
+M Keep the detail to two short sentences.
+N Hide something people need in order to decide.
+A A button with `aria-expanded`. It works with Enter and Space.
+E Reduced motion => It opens at once
+P items | { name, text }[] | required
+T k-bg-soft k-bg-mute k-ink-2
+
+# Auth form | Inputs | m | Sign in and sign up, on a page of its own. | field, input, code-input, button
+S One 360px column: the brand mark at 44px, title 24px/650, a line that switches between the two, then the form.
+S Other ways in come first, at 40px with the provider's icon on the left. Hover: `--k-blue-bg` and a blue-tinted border. Then "or", then the fields.
+S `--k-wash-top` fades down 240px from the top edge, in the four glance hues. Nothing else on the page has colour.
+V Sign in | Both | People who have an account | Email, password, single sign-on
+V Sign up | Both | New people | Adds a name, and the terms
++ Sign in, sign up.
+- Anything inside the product, or asking for a reply: use **Field** or **Contact form**.
+M Keep labels above the fields. >> a placeholder disappears as soon as people type
+M Keep the main button on, and say what is missing when it is pressed. >> a grey button does not explain itself
+M Offer to show the password.
+M Ask for name, email and password at most.
+S Put single sign-on on sign in only.
+N Write "Welcome back!". Say what the page does.
+A Fields have `autocomplete` values. After an error, focus moves to the first wrong field.
+E Wrong password => "That email and password don't match", without saying which one
+E Email already has an account => Offer to sign in, with the email filled in
+P mode | in \| up | in
+P onSubmit | (values) => Promise | required
+T k-wash-top k-line-strong k-blue k-blue-bg k-red-tx
+
+# Choice pills | Selection | m | Large answers to one short question. | option-card, radio-group, onboarding-flow
+S 48px high, full radius, 1px `--k-line-strong`, 16px/500, 20px side padding, 10px apart. They wrap.
+S Picked: ink fill. Hover: `--k-bg-mute`.
+V Pick one | Product | One answer | A radio group
+V Pick any | Product | Several answers | Checkboxes, and the words "Pick any"
++ Onboarding, a first question, a survey.
+- Answers that need a sentence each: use **Option card**.
+- Settings: use **Radio group** or **Checkbox**.
+M Keep each answer to three words.
+M Say "Pick any that fit" when more than one is allowed. >> the shape looks the same
+N Use more than fifteen. Offer a search instead.
+A Real radio or checkbox inputs inside labels. Arrow keys move in a pick-one set.
+E None of them fit => "Something else" comes last
+P options | string[] | required
+P multiple | boolean | false
+T k-line-strong k-ink k-on-ink k-bg-mute
+
+# Onboarding flow | Overlays | m | Two to five questions that set up the workspace. | choice-pills, stepper, setup-checklist
+S A large panel, radius 20, over the blurred product. Brand top left, `--k-wash-top` along the top edge.
+S One question at a time, 30px/650, left aligned, with **Choice pills** under it.
+S A 4px ink progress bar near the bottom. Back on the left, Next on the right.
+S Steps slide 24px in the direction of travel, 200ms.
+S Last: the brand mark pulses over a line that says what is being set up.
++ The first time someone signs in.
+- A task with fields to fill in: use **Stepper**.
+M Use every answer. If nothing changes because of it, don't ask.
+M Keep Next off until something is picked, and keep answers when people go back.
+M Name the real work at the end: "Adding your lists". >> "Personalising your experience" says nothing
+N Hold people on the last screen to look busy.
+A Focus moves to each new question. The bar is a `progressbar` that reads "Question 2 of 3".
+E They close it halfway => Keep the answers, and offer the rest in **Setup checklist**
+P steps | { question, options, multiple? }[] | required
+P onDone | (answers) => Promise | required
+T k-wash-top k-ink k-bg-mute k-shadow-pop
+
+# Setup checklist | Navigation | m | The first few things worth doing, at the top of the sidebar. | onboarding-flow, sidebar, stepper
+S A 12px radius card. Title with "1 of 3", and a 2px green line that fills.
+S One item open at a time, with a line of help and a small button. Done: green tick, name struck out.
+S The next item opens by itself when one is done.
++ The first week in a workspace.
+- Steps that must go in order: use **Stepper**.
+M Three to five items, each done in under two minutes.
+M Tick an item when the thing is really done, not when its button is pressed.
+M Let people fold it at any time, and remove it when finished.
+N Bring it back after it was removed.
+A Buttons with `aria-expanded`. A done item reads "done".
+P items | SetupItem[] | required
+P onRemove | () => void | required
+T k-done-solid k-done-fill k-line k-bg-mute
+
+# Page notice | Feedback | m | One line across the top of a page, about that page. | alert, toast, announcement-pill
+S Full width, 44px, `--k-indigo-bg`, 14px text in the centre, an underlined action, close on the right.
+S It sits under the view tabs and pushes the content down. Closing takes 250ms.
++ A tip about this page, a new feature here.
+- Something is wrong: use **Alert**.
+- News on a website: use **Announcement pill**.
+M Show one at a time, and never again once closed.
+M Keep it to one sentence and one action.
+N Put it over the content.
+A `role="status"`. The close button is labelled.
+E Narrow screen => Text goes left and wraps. Close stays at the top right
+P children | ReactNode | required
+P action | string | n/a
+P onClose | () => void | required
+T k-indigo-bg k-ink
+
+# Feedback panel | Feedback | d | Tells you what is wrong, without leaving the page. | help-menu, choice-pills, sheet
+S 380px, radius 20, docked 16px from the bottom left corner. It rises 16px in 200ms.
+S What it is about as pills, one field whose question follows the pill, one switch, Send.
++ Early products and new features.
+- Support for something urgent: show a person or a phone number.
+M Keep the page usable behind it. >> people look at the problem while they describe it
+M Say what is attached, and let people switch it off.
+M Keep the text if the panel closes.
+A A dialog that doesn't trap focus. Escape closes it and focus returns to the button.
+E Phone => A bottom sheet
+P onSend | ({ kind, text, page }) => Promise | required
+T k-shadow-pop k-bg-raise k-line-strong
+
+# Dashboard grid | Data | m | Cards people arrange to watch their work. | card, stat, chart, skeleton, gallery-picker
+S Cards on `--k-bg-app`: `--k-bg-raise`, radius 12, soft border, 16px padding, 12px apart, all 240px high.
+S One, two or four columns by the width of the container, with no gap left in the last row.
+S Hover: the border darkens and a grip appears left of the title. Others slide aside with a spring.
+S Updating: the grid and titles stay, each body turns to a skeleton.
++ A space overview, a team page.
+- A page of marketing features: use **Bento grid**.
+M Say how fresh it is, and let people update it.
+M Keep the title in place in every state: loading, empty, failed and full.
+S Put what is late or blocked first.
+N Give cards different background colours.
+A Each grip is a button. The arrow keys move the card, and the new position is read out.
+E One card fails => Only that card says so, with Retry
+E Touch screen => The grip is always visible
+P cards | DashboardCard[] | required
+P onMove | (id, index) => void | required
+T k-bg-app k-bg-raise k-line-soft k-line-strong k-shadow-raise
+
+# Property list | Work | m | The fields of one task, each edited where it stands. | sheet, field, key-facts
+S Rows 40px. Label 132px wide in `--k-ink-2` with a 16px icon. The value is plain text until you point at it.
+S Hover: `--k-bg-mute` behind the value, radius 8. No boxes or borders.
+S With no value: "Empty" in `--k-ink-3`.
+S Status has a tick beside it, to finish in one press.
++ Task detail, a customer, a deal.
+- A form that is sent all at once: use **Field**.
+- Facts nobody edits: use **Key facts**.
+M Save each change by itself.
+M Keep the order the same on every task.
+S After eight fields, put the rest under "Show more".
+A A `dl`. Each button reads its field and value, such as "Priority: high".
+E Can't edit => No hover, no pointer
+P fields | Property[] | required
+P onChange | (id, value) => void | required
+T k-ink-2 k-ink-3 k-bg-mute k-r-control
+
+# View settings | Work | m | Everything about how one view looks, in one side panel. | view-toolbar, saved-views, switch
+S 264px on the right, inside the view. Rows 36px: name left, then a switch, or the value with an arrow.
+S Groups are split by a hairline: look first, then who can see it.
+S The view changes behind it as you press.
++ Row height, shown fields, privacy.
+- Filters used every day: use **View toolbar**.
+M Apply at once. No Save button in the panel.
+M Show the current value in the row.
+A The whole row is the label of its switch.
+E Narrow container => It goes under the view. On a phone use **Bottom sheet**
+P settings | ViewSetting[] | required
+T k-bg-raise k-bg-soft k-ink-3 k-line
+
+# View toolbar | Work | m | Small pills that change the view you are looking at. | view-settings, filter-bar, saved-views
+S 28px pills, full radius, 1px border, 13px/500, 14px icon. On: `--k-indigo-bg` and `--k-indigo-tx`, no border.
+S Grouping and subtasks on the left. Undo and an orange Save view slide in on the right after a change.
++ Grouping, subtasks, only my tasks.
+- Going to another view: use **View tabs**.
+M Write the state in the pill: "Group: Status".
+M Show Save view only when something differs from what is saved.
+S Use an icon alone only for search, filter and settings, with a tooltip.
+A `role="toolbar"`. On and off pills use `aria-pressed`.
+E No room => Pills wrap to a second row
+P value | ViewState | required
+P onSave | (v) => void | required
+T k-indigo-bg k-indigo-tx k-orange-bg k-orange-tx k-line
+
+# Gallery picker | Overlays | m | Choose something by its picture. | template-library, dialog, command, dashboard-grid
+S A wide panel, radius 20. Title and search on top, types on the left, pictures on the right.
+S Each tile: a small drawing on one `--k-app-*` colour, then icon, name and one line.
+S Hover: the border darkens and a plus appears. Added: a green tick.
++ Dashboard cards, templates, views.
+- Choosing by name: use **Command**.
+- Dozens of things from several sources: use **Template library**.
+M Draw each picture whole, at one size, inside its frame. >> a cropped picture explains nothing
+M Put the search field in focus when it opens.
+S Use one shape of drawing for one kind of thing.
+A Tiles are buttons named by their title. Results are counted aloud.
+E Nothing found => Say what was typed, and offer to clear it
+P items | GalleryItem[] | required
+P onPick | (id) => void | required
+T k-bg-raise k-line k-line-strong k-shadow-card k-app-plum
+
+# Workspace menu | Navigation | m | Who you are working as, and what you can manage. | dropdown-menu, popover, app-rail
+S Opens from the workspace name at the top left. 300px, radius 12, `--k-shadow-pop`, no separate border.
+S Top: a 40px letter tile, the name, the plan and people. Two equal buttons under it: Settings and People.
+S Middle: a 13px label and 32px rows with a 16px icon. Bottom: one full-width button.
+S Parts are split by `--k-line-soft`. Buttons inside use `--k-bg`, so in dark they sink into the panel.
+S The name keeps `--k-bg-select` while the menu is open.
++ Switching workspace, settings, people.
+- Things about me, like status or theme: use the avatar menu on the right.
+M Keep it to six rows. The rest belongs in settings.
+M Show the current plan, and link to it.
+N Put an upgrade advert here.
+A The trigger has `aria-expanded`. Escape closes and returns focus to it.
+E Long name => Truncate in the trigger and in the panel
+E Several workspaces => List them first, with a tick on this one
+P workspace | Workspace | required
+P onSelect | (id) => void | required
+T k-shadow-pop k-bg-raise k-bg k-line-soft k-bg-select k-app-teal
+
+# Help menu | Navigation | d | Guides, news and a way to reach a person. | dropdown-menu, tour, feedback-panel
+S A round 36px button with a question mark. A 10px dot in the count colour when something is new.
+S Learning first, then a line, then the ways to reach you. New items have their own dot.
++ The app rail's end or the corner of the product.
+- The website: put help in the footer.
+M A dot goes when that item is opened, not when the menu is.
+N Use dots for promotion. >> people stop looking
+A The button says "Help, 2 new".
+E Support is closed => Say when it opens, on the item
+P items | { label, icon, isNew }[] | required
+T k-count k-shadow-pop k-bg-mute
+
+# Early access | Selection | m | Unfinished features people can switch on. | switch, badge, option-card
+S Two columns of cards, radius 12. A tag tint fades out from the top left corner, 60% across.
+S 40px soft tile, name with a Beta or Alpha badge, one sentence, a switch at the right.
++ Settings, under "Early access".
+- Ordinary settings: use a plain row with a **Switch**.
+M Say what it does in one sentence, and that it may change.
+M Switch it off with no loss. Say so if something would be lost.
+M Use one tint for each feature, the same as its icon.
+N Use a moving background. >> it fights with the text and drains the battery
+A The whole card is the label of its switch.
+E It needs a reload => Say "Takes effect after a reload", with the button
+P features | Feature[] | required
+P onChange | (id, on) => void | required
+T k-amber-bg k-indigo-bg k-orange-bg k-blue-bg k-line k-line-strong
+
+# Template library | Overlays | m | A large window for finding, previewing and using a template. | gallery-picker, facet-list, card
+S Up to 1200px wide and 85% of the screen high, radius 20. A 216px side panel on `--k-bg-soft`, results on the right.
+S Side: where templates come from, each with a count, then a **Facet list**.
+S Top: search across the full width, with Clear beside it once something is set.
+S Cards: a whole drawing on a 14% tint of its colour, a hairline, then an 18px icon for the type and the name. Featured ones carry a star.
+S Pressing a card opens its preview in the same window: picture, what you get, one button.
++ Templates, agents, anything with more than a dozen choices from several sources.
+- Six or fewer things: use **Gallery picker**.
+- A public page of templates: use **Card**, template.
+M Show what is inside before people use it.
+M Keep the search, filters and place in the list when they come back from a preview.
+M Draw each cover whole. >> a screenshot shrunk to a card can't be read
+S Start on Featured, with "See 14 more".
+N Put a template in someone's space without saying which space.
+A A dialog named "Templates". Results are counted aloud. Back returns focus to the card.
+E A source is empty => Keep it in the list with a 0, and say how to add one
+E Narrow screen => Full screen. Filters fold behind a button that shows how many are on
+P sources | Source[] | required
+P templates | Template[] | required
+P onUse | (id, space) => Promise | required
+T k-bg-soft k-bg-raise k-bg-select k-line k-line-strong k-high k-shadow-pop
+
+# Facet list | Selection | m | Groups of checkboxes that narrow results, with counts. | filter-bar, checkbox, template-library
+S A 13px label for each group, then 32px rows: checkbox, name, count at the right in `--k-ink-3`.
+S Hover: `--k-bg-mute`, radius 8. Nothing left to find: muted, with a 0.
++ Browsing a library, a search page, a directory.
+- Filtering tasks: use **Filter bar**.
+M Results change at once. No Apply button, except on a phone.
+M Choices in one group add up. Groups narrow each other.
+M Counts say what people would get by ticking it.
+S Show six choices a group, then "Show all".
+N Hide a choice because its count is 0. >> the list would jump
+A Each group is a `fieldset` with a `legend`. The whole row is the label.
+E Ticked, then its count falls to 0 => It stays ticked and can be cleared
+P facets | { name, options: { value, count }[] }[] | required
+P picked | string[] | required
+P onChange | (picked) => void | required
+T k-bg-mute k-ink-3 k-r-control
+
+# Resizable panel | Navigation | m | A side panel people can widen, narrow or close. | sidebar, split-view, view-settings
+S A 1px `--k-line` between the parts, with a 12px area around it that can be grabbed.
+S Hover: the line grows to 3px in `--k-ink-disabled`. After half a second a tip shows Drag, Double-click and the shortcut.
+S Starts at 220px, from 180 to 320. Dragged 70px past the smallest size, it closes.
++ The sidebar, a doc outline, task details beside a list.
+- On a phone: use **Sheet** or **Bottom sheet**.
+M Select no text while dragging, and keep the resize cursor until the button is let go.
+M Remember the width for each person.
+M Give a button that opens it again. >> a closed panel with no way back looks lost
+S Double-click resets. `Ctrl + \` opens and closes.
+N Animate the width while it is being dragged. It should stick to the pointer.
+A The line is a `separator` you can focus. Arrow keys move it by 16px, Home and End go to the limits, Enter closes it.
+E The window gets narrower => The panel gives way first, then becomes a drawer
+P side | ReactNode | required
+P start, min, max | number | 220, 180, 320
+T k-line k-ink-disabled k-blue

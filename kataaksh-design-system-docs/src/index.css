@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../kataaksh-design-system/templates/shadcn-variants.css";
+@import "../../kataaksh-design-system/templates/shadcn-kataaksh.css";
+
+:root { --docs-top: 92px; }
+.k-no-transition * { transition: none !important; }
+html, body { overflow-x: clip; }
+
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+.prose-k { font-size: 15px; line-height: 1.65; color: var(--k-ink-2); }
+.prose-k > :first-child { margin-top: 0; }
+.prose-k h2 { font: 650 20px/1.3 var(--k-font-display); letter-spacing: -.025em; color: var(--k-ink); margin: 48px 0 12px; }
+.prose-k p, .prose-k ul, .prose-k ol { margin: 0 0 16px; max-width: 68ch; }
+.prose-k ul { list-style: disc; padding-left: 20px; } .prose-k ol { list-style: decimal; padding-left: 20px; }
+.prose-k li { margin: 6px 0; } .prose-k li::marker { color: var(--k-ink-disabled); }
+.prose-k ul.contains-task-list { list-style: none; padding-left: 0; }
+.prose-k li.task-list-item { display: block; } .prose-k li.task-list-item input { margin-right: 10px; accent-color: var(--k-ink); vertical-align: -1px; }
+.prose-k strong { color: var(--k-ink); font-weight: 600; } .prose-k a { color: var(--k-indigo); }
+.prose-k code, .code-k { font-family: var(--k-font-mono); font-size: .9em; background: var(--k-bg-mute); color: var(--k-ink); padding: 1px 5px; border-radius: 4px; }
+.prose-k pre { background: var(--k-bg-soft); border-radius: 12px; padding: 16px; overflow-x: auto; margin: 0 0 20px; line-height: 1.6; } .prose-k pre code { background: none; padding: 0; }
+.prose-k table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 24px; font-size: 14px; line-height: 1.5; }
+.prose-k th { text-align: left; font-weight: 500; color: var(--k-ink-3); padding: 8px 24px 8px 0; border-bottom: 1px solid var(--k-line); white-space: nowrap; }
+.prose-k td { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--k-line-soft); vertical-align: top; }
+
+/* Rich text editor content */
+.k-doc .tiptap { font-size: 15px; line-height: 1.65; }
+.k-doc .tiptap > * + * { margin-top: .6em; }
+.k-doc h2 { font: 650 22px/1.3 var(--k-font-display); letter-spacing: -.03em; }
+.k-doc ul { list-style: disc; padding-left: 20px; } .k-doc ol { list-style: decimal; padding-left: 20px; }
+.k-doc blockquote { padding-left: 16px; color: var(--k-ink-2); font-style: italic; }
+.k-doc code { font-family: var(--k-font-mono); font-size: .9em; background: var(--k-bg-mute); padding: 1px 5px; border-radius: 4px; }
+.k-doc p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--k-ink-3); float: left; height: 0; pointer-events: none; }

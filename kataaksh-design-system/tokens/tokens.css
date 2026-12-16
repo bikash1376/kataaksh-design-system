@@ -1,0 +1,231 @@
+/* Kataaksh design tokens. SOURCE OF TRUTH.
+   [m] measured on the reference product (see SOURCES.md)   [d] derived for Kataaksh */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../assets/fonts/PlusJakartaSans-VF.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-VF.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Sometype Mono"; src: url("../assets/fonts/SometypeMono-VF.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root, .light {
+  color-scheme: light;
+
+  /* Ink */
+  --k-ink: #202020;            /* [m] text, primary button */
+  --k-ink-hover: #3d3d3e;      /* [m] primary button hover */
+  --k-on-ink: #ffffff;         /* [m] text on an ink fill */
+  --k-ink-2: #646464;          /* [m] body copy, secondary UI text */
+  --k-ink-3: #6b6b6b;          /* [d] meta and placeholders, 4.5:1 up to the mute surface */
+  --k-ink-faint: #838383;      /* [m] icons and 18px+ text only, 3.8:1 */
+  --k-ink-disabled: #b4b4b4;   /* [m] disabled */
+
+  /* Surface */
+  --k-bg: #ffffff;             /* [m] canvas */
+  --k-bg-raise: #ffffff;       /* [m] cards, inputs, menus, dialogs */
+  --k-thumb: #ffffff;          /* [m] selected part of a segmented control */
+  --k-bg-app: #fcfcfc;         /* [m] app top bar */
+  --k-bg-soft: #f9f9f9;        /* [m] sidebar, user message */
+  --k-bg-hover: #f8f9fa;       /* [d] behind a whole card when pointed at */
+  --k-bg-mute: #f0f0f0;        /* [m] secondary button, hover */
+  --k-bg-press: #e8e8e8;       /* [m] pressed */
+  --k-bg-select: #eaeaea;      /* [m] selected row */
+  --k-night: #000000;          /* [m] app rail, one dark section */
+  --k-night-raise: #161616;    /* [d] card on night */
+  --k-night-line: #2a2a2a;     /* [m] hairline on night */
+  --k-night-ink-2: #b4b4b4;    /* [m] body copy on night */
+
+  /* Line */
+  --k-line-soft: #f0f0f0;      /* [m] between rows */
+  --k-line: #e8e8e8;           /* [m] cards, panels */
+  --k-line-strong: #d9d9d9;    /* [m] inputs */
+
+  /* Light: the four brand hues. They appear as light, never as flat blocks */
+  --k-blue: #0091ff;           /* [m] */
+  --k-indigo: #6647f0;         /* [m] links, selection */
+  --k-magenta: #ff02f0;        /* [m] */
+  --k-orange: #fc6d2d;         /* [m] */
+  --k-grad-cool: linear-gradient(90deg, #6647f0, #0091ff);                     /* [m] */
+  --k-grad-warm: linear-gradient(90deg, #ff02f0, #fc6d2d);                     /* [m] */
+  --k-grad-glance: linear-gradient(45deg, #0091ff, #6647f0 36%, #ff02f0 70%, #fc6d2d); /* [d] announcement ring, AI prompt in focus */
+  --k-grad-stage: linear-gradient(28deg, #0588f0 4%, #6647f0 36%, #f0249a 68%, #f0601c 98%); /* [d] last banner only. Stops deepened so large white text passes 3:1 */
+  --k-grad-ink: linear-gradient(97deg, #202020 43%, #8f8f8f 111%);             /* [m] display headings on light */
+  --k-grad-ink-night: linear-gradient(0deg, #8f8f8f -15%, #ffffff 80%);        /* [m] display headings on night */
+  --k-grad-ai-text: linear-gradient(90deg, #6647f0, #a43cb4 60%, #c9259f);     /* [d] AI text, all stops over 4.5:1 */
+  --k-wash-warm: radial-gradient(120% 90% at 50% 0%, #fff0e6, transparent 70%);  /* [d] */
+  --k-wash-cool: radial-gradient(120% 90% at 50% 0%, #e6f3ff, transparent 70%);  /* [d] */
+  --k-wash-pink: radial-gradient(120% 90% at 50% 0%, #fdeafc, transparent 70%);  /* [d] */
+  --k-wash-indigo: radial-gradient(120% 90% at 50% 0%, #efecff, transparent 70%);/* [d] */
+
+  --k-grad-frame: linear-gradient(#b8defc, #d4ccfb 45%, #fbd2c0);               /* [d] soft frame round the prompt on the AI home page */
+  --k-wash-top: radial-gradient(46% 100% at 6% 0%, rgb(252 109 45 / .2), transparent), radial-gradient(46% 100% at 34% 0%, rgb(255 2 240 / .16), transparent), radial-gradient(46% 100% at 64% 0%, rgb(102 71 240 / .18), transparent), radial-gradient(46% 100% at 94% 0%, rgb(0 145 255 / .24), transparent); /* [d] sign in, top edge only */
+
+  --k-sheen: #ffffff;          /* [m] the band in a loading sweep, at 60% */
+
+  /* App icon tiles. Same in both themes, 3:1 or better with their shape */
+  --k-app-green: #299764;      /* [m] */
+  --k-app-teal: #0d9b8a;       /* [d] */
+  --k-app-blue: #0588f0;       /* [d] */
+  --k-app-indigo: #3e63dd;     /* [m] */
+  --k-app-violet: #6647f0;     /* [m] */
+  --k-app-plum: #ab4aba;       /* [m] */
+  --k-app-pink: #e93d82;       /* [m] */
+  --k-app-red: #e5484d;        /* [m] */
+  --k-app-orange: #ef5f00;     /* [d] */
+  --k-app-amber: #ffc53d;      /* [m] the only one with a dark shape */
+  --k-app-gray: #838383;       /* [m] */
+
+  /* Status. `fill` = icons and dots. `solid` = behind white text, 4.5:1 or better */
+  --k-done-fill: #30a46c;      /* [m] */
+  --k-done-solid: #1b7f4f;     /* [d] */
+  --k-progress-fill: #0091ff;  /* [m] */
+  --k-progress-solid: #0070d1; /* [d] */
+  --k-review-fill: #a43cb4;    /* [m] */
+  --k-review-solid: #8f3fb8;   /* [d] */
+  --k-blocked-fill: #e5484d;   /* [m] */
+  --k-blocked-solid: #cd2b31;  /* [d] */
+  --k-open-fill: #838383;      /* [m] */
+
+  /* Priority flags */
+  --k-urgent: #d93d42;         /* [m] */
+  --k-high: #ffba18;           /* [m] */
+  --k-normal: #3e63dd;         /* [m] */
+  --k-low: #838383;            /* [m] */
+  --k-count: #cc2468;          /* [d] unread count */
+
+  /* Tag pairs: tint + text, all 4.5:1 or better */
+  --k-teal-bg: #e7f9f5;   --k-teal-tx: #007a66;
+  --k-red-bg: #ffefef;    --k-red-tx: #c62a2f;
+  --k-indigo-bg: #f0f1ff; --k-indigo-tx: #5a3fd6;
+  --k-plum-bg: #fceffc;   --k-plum-tx: #9a2db0;
+  --k-blue-bg: #e9f4ff;   --k-blue-tx: #0068c4;
+  --k-amber-bg: #fff6dd;  --k-amber-tx: #8f5400;
+  --k-orange-bg: #fff0e6; --k-orange-tx: #b4440a;
+  --k-green-bg: #e9f9ee;  --k-green-tx: #18794e;
+  --k-gray-bg: #f0f0f0;   --k-gray-tx: #5f5f5f;
+  --k-on-hue: #ffffff;         /* [d] initials on an avatar filled with a -tx colour */
+
+  /* Type */
+  --k-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --k-font-sans: "Inter", system-ui, sans-serif;
+  --k-font-mono: "Sometype Mono", ui-monospace, monospace;
+  --k-fs-hero: clamp(2.5rem, 1.6rem + 3.8vw, 4.75rem); /* 40 to 76px */
+  --k-fs-h1: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem);  /* 36 to 60px */
+  --k-fs-h2: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);    /* 30 to 48px */
+  --k-fs-h3: 1.625rem;   /* 26px */
+  --k-fs-title: 1.125rem;/* 18px */
+  --k-fs-lead: clamp(1.125rem, 1rem + .5vw, 1.375rem); /* 18 to 22px */
+  --k-fs-body: 1rem;     /* 16px */
+  --k-fs-ui: .875rem;    /* 14px */
+  --k-fs-meta: .8125rem; /* 13px */
+  --k-fs-micro: .6875rem;/* 11px, status pill only */
+  --k-fw-display: 700;
+  --k-fw-heading: 650;
+  --k-ls-display: -.035em;
+  --k-ls-ui: -.01em;
+
+  /* Space: 4px base */
+  --k-space-1: 4px;  --k-space-2: 8px;  --k-space-3: 12px; --k-space-4: 16px;
+  --k-space-5: 20px; --k-space-6: 24px; --k-space-8: 32px; --k-space-12: 48px;
+  --k-space-16: 64px; --k-space-20: 80px;
+  --k-section: clamp(80px, 10vw, 140px); /* [m] 140 desktop */
+  --k-container: 1080px;                 /* [m] content width */
+  --k-container-wide: 1224px;            /* [m] media and grids */
+  --k-nav-h: 60px;                       /* [m] */
+
+  /* Radius */
+  --k-r-chip: 4px;    /* inline status, mono label */
+  --k-r-tag: 6px;     /* tag, status pill, checkbox tile */
+  --k-r-control: 8px; /* compact buttons, inputs, menu rows */
+  --k-r-card: 12px;   /* cards, popovers */
+  --k-r-cta: 15px;    /* 52px buttons */
+  --k-r-panel: 20px;  /* product frames, dialogs */
+  --k-r-stage: 35px;  /* full-width section panels */
+  --k-r-full: 999px;  /* filter chips, search, avatars */
+
+  /* Elevation */
+  --k-shadow-edge: inset 0 0 0 1px rgb(0 0 0 / .08);
+  --k-shadow-raise: 0 1px 2px rgb(13 21 48 / .05), 0 0 0 1px rgb(0 0 0 / .06);
+  --k-shadow-card: 0 4px 10px rgb(13 21 48 / .05);
+  --k-shadow-pop: 0 0 0 1px rgb(0 0 0 / .08), 0 2px 5px -1px rgb(13 21 48 / .12), 0 12px 24px -6px rgb(13 21 48 / .12); /* [m] edge, close shadow, far shadow */
+  --k-shadow-frame: 0 20px 60px -12px rgb(18 43 165 / .14);
+  --k-ring: 0 0 0 2px var(--k-bg), 0 0 0 4px var(--k-blue);
+  --k-glow-rail: 0 0 16px 4px;
+
+  /* Motion */
+  --k-ease: cubic-bezier(.25, .46, .45, .94);  /* [m] colour, hover */
+  --k-ease-out: cubic-bezier(.22, 1, .36, 1);  /* [m] entrances, panels */
+  --k-ease-pop: cubic-bezier(.175, .885, .32, 1.1); /* [m] small things landing */
+  --k-dur-fast: 100ms;
+  --k-dur: 200ms;
+  --k-dur-slow: 350ms;
+  --k-dur-reveal: 600ms;
+}
+
+/* Dark. Add class="dark" to <html>, or to any container. Only what changes is listed:
+   type, space, radius, motion, the `solid` status shades and the night surface stay the same. */
+.dark {
+  color-scheme: dark;
+
+  /* Ink */
+  --k-ink: #eeeeee;            /* [m] */
+  --k-ink-hover: #d4d4d4;      /* [m] */
+  --k-on-ink: #111111;         /* [m] */
+  --k-ink-2: #b4b4b4;          /* [m] */
+  --k-ink-3: #939393;          /* [d] meta, 4.5:1 up to the mute surface */
+  --k-ink-faint: #7b7b7b;      /* [m] icons and large text only */
+  --k-ink-disabled: #606060;   /* [m] */
+
+  /* Surface: higher is lighter */
+  --k-bg: #111111;             /* [m] */
+  --k-bg-raise: #1c1c1c;       /* [m] */
+  --k-thumb: #3a3a3a;          /* [m] */
+  --k-bg-app: #0a0a0a;         /* [m] */
+  --k-bg-soft: #181818;        /* [d] */
+  --k-bg-hover: #1c1d1f;       /* [d] */
+  --k-bg-mute: #262626;        /* [d] */
+  --k-bg-press: #323232;       /* [d] */
+  --k-bg-select: #2c2c2c;      /* [d] */
+
+  /* Line */
+  --k-line-soft: #222222;      /* [d] */
+  --k-line: #2a2a2a;           /* [m] */
+  --k-line-strong: #3d3d3d;    /* [d] */
+
+  /* Light */
+  --k-indigo: #b38cff;         /* [m] links, selection */
+  --k-grad-ink: linear-gradient(97deg, #ffffff 43%, #8f8f8f 111%);              /* [d] */
+  --k-grad-ai-text: linear-gradient(90deg, #b38cff, #ff8af7 60%, #fb9e79);      /* [d] from measured stops */
+  --k-wash-warm: radial-gradient(120% 90% at 50% 0%, rgb(252 109 45 / .18), transparent 70%);   /* [d] */
+  --k-wash-cool: radial-gradient(120% 90% at 50% 0%, rgb(0 145 255 / .18), transparent 70%);    /* [d] */
+  --k-wash-pink: radial-gradient(120% 90% at 50% 0%, rgb(255 2 240 / .13), transparent 70%);    /* [d] */
+  --k-wash-indigo: radial-gradient(120% 90% at 50% 0%, rgb(102 71 240 / .24), transparent 70%); /* [d] */
+  --k-grad-frame: linear-gradient(#143a5c, #32256b 45%, #5e2a16);               /* [m] */
+  --k-wash-top: radial-gradient(46% 100% at 6% 0%, rgb(252 109 45 / .22), transparent), radial-gradient(46% 100% at 34% 0%, rgb(255 2 240 / .16), transparent), radial-gradient(46% 100% at 64% 0%, rgb(102 71 240 / .3), transparent), radial-gradient(46% 100% at 94% 0%, rgb(0 145 255 / .24), transparent); /* [d] */
+
+  --k-sheen: rgb(255 255 255 / .33); /* [m] 20% white after the 60% strength */
+
+  /* Status icons and priority flags, lifted to read on black */
+  --k-review-fill: #c56ad4;    /* [d] */
+  --k-blocked-fill: #f2676b;   /* [d] */
+  --k-open-fill: #939393;      /* [d] */
+  --k-urgent: #f2676b;         /* [d] */
+  --k-normal: #8d94f7;         /* [m] */
+  --k-low: #939393;            /* [d] */
+
+  /* Tag pairs: see-through tint + light text */
+  --k-teal-bg: rgb(18 165 148 / .2);    --k-teal-tx: #53d3be;
+  --k-red-bg: rgb(229 72 77 / .18);     --k-red-tx: #ff968c;
+  --k-indigo-bg: rgb(102 71 240 / .26); --k-indigo-tx: #bba6ff;
+  --k-plum-bg: rgb(171 74 186 / .24);   --k-plum-tx: #ef9bf5;
+  --k-blue-bg: rgb(0 145 255 / .18);    --k-blue-tx: #7acaff;
+  --k-amber-bg: rgb(255 186 24 / .15);  --k-amber-tx: #f5c451;
+  --k-orange-bg: rgb(252 109 45 / .18); --k-orange-tx: #fb9e79;
+  --k-green-bg: rgb(48 164 108 / .2);   --k-green-tx: #5bd68c;
+  --k-gray-bg: #2a2a2a;                 --k-gray-tx: #b4b4b4;
+  --k-on-hue: #111111;
+
+  /* Elevation: a light hairline does most of the work */
+  --k-shadow-edge: inset 0 0 0 1px rgb(255 255 255 / .1);
+  --k-shadow-raise: 0 1px 2px rgb(0 0 0 / .4), 0 0 0 1px rgb(255 255 255 / .08);
+  --k-shadow-card: 0 4px 10px rgb(0 0 0 / .4);
+  --k-shadow-pop: 0 0 0 1px rgb(255 255 255 / .09), 0 18px 44px rgb(0 0 0 / .6); /* [m] the edge does the work */
+  --k-shadow-frame: 0 20px 60px -12px rgb(0 0 0 / .7);
+  --k-ring: 0 0 0 2px var(--k-bg), 0 0 0 4px var(--k-blue);
+}

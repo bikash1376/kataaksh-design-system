@@ -1,0 +1,7 @@
+{
+  "name": "kataaksh-design-system",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": { "render": "node scripts/render.js" },
+  "dependencies": { "puppeteer-core": "23.11.1" }
+}

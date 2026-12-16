@@ -1,0 +1,95 @@
+/* Kataaksh theme for shadcn/ui + Tailwind v4. Import after tailwindcss.
+   Adjust the tokens path to where you copied the skill's tokens + assets. */
+@import "../tokens/tokens.css";
+
+/* `dark:` follows the nearest theme class, so a .light island inside a .dark page works */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
+
+/* Set on all three, so a theme class works on <html> or on any container */
+:root, .light, .dark {
+  --background: var(--k-bg);          --foreground: var(--k-ink);
+  --card: var(--k-bg-raise);                --card-foreground: var(--k-ink);
+  --popover: var(--k-bg-raise);             --popover-foreground: var(--k-ink);
+  --primary: var(--k-ink);            --primary-foreground: var(--k-on-ink);
+  --secondary: var(--k-bg-mute);      --secondary-foreground: var(--k-ink);
+  --muted: var(--k-bg-mute);          --muted-foreground: var(--k-ink-2);
+  --accent: var(--k-bg-mute);         --accent-foreground: var(--k-ink);
+  --destructive: var(--k-red-tx);
+  --border: var(--k-line);            --input: var(--k-line-strong);
+  --ring: var(--k-blue);
+  --chart-1: var(--k-indigo); --chart-2: var(--k-blue); --chart-3: var(--k-orange); --chart-4: var(--k-done-fill); --chart-5: var(--k-count);
+  --radius: 8px;
+}
+
+@theme inline {
+  --color-background: var(--background);   --color-foreground: var(--foreground);
+  --color-card: var(--card);               --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);         --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);         --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);     --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);             --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);           --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-border: var(--border);
+  --color-input: var(--input);             --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1); --color-chart-2: var(--chart-2); --color-chart-3: var(--chart-3); --color-chart-4: var(--chart-4); --color-chart-5: var(--chart-5);
+  --font-sans: var(--k-font-sans); --font-display: var(--k-font-display); --font-heading: var(--k-font-display); --font-mono: var(--k-font-mono);
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 15px; --radius-3xl: 20px; --radius-4xl: 35px;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); font-family: var(--k-font-sans); letter-spacing: var(--k-ls-ui); -webkit-font-smoothing: antialiased; }
+  /* Anything you can press shows the hand. Tailwind v4 leaves buttons on the arrow. */
+  a[href], button, summary, label:has(input, button), select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"], input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]) { cursor: pointer; }
+  :disabled, [aria-disabled="true"], [data-disabled] { cursor: not-allowed; }
+  /* Dragging never selects text */
+  [draggable="true"], [role="separator"][tabindex] { -webkit-user-select: none; user-select: none; }
+  [role="separator"][tabindex] { touch-action: none; }
+  body[data-dragging] * { -webkit-user-select: none !important; user-select: none !important; cursor: inherit !important; }
+  :focus-visible { outline: 2px solid var(--k-blue); outline-offset: 2px; }
+}
+
+/* Scrollbars: a thin grey thumb, no track, no arrows. Firefox gets the standard version. */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track, *::-webkit-scrollbar-corner { background: transparent; }
+*::-webkit-scrollbar-button { display: none; }
+*::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: var(--k-line-strong) content-box; }
+*::-webkit-scrollbar-thumb:hover { background-color: var(--k-ink-disabled); }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--k-line-strong) transparent; } }
+
+/* Type helpers */
+@utility k-hero { font-family: var(--k-font-display); font-size: var(--k-fs-hero); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; text-wrap: balance; }
+@utility k-h1 { font-family: var(--k-font-display); font-size: var(--k-fs-h1); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+@utility k-h2 { font-family: var(--k-font-display); font-size: var(--k-fs-h2); font-weight: 650; letter-spacing: -.035em; line-height: 1.2; text-wrap: balance; }
+@utility k-h3 { font-family: var(--k-font-display); font-size: var(--k-fs-h3); font-weight: 650; letter-spacing: -.035em; line-height: 1.25; }
+@utility k-lead { font-size: var(--k-fs-lead); line-height: 1.3; letter-spacing: -.022em; color: var(--k-ink-2); text-wrap: pretty; }
+@utility k-mono { font-family: var(--k-font-mono); font-size: .8125rem; font-weight: 500; letter-spacing: 0; text-transform: uppercase; }
+/* Ink fade for display headings. Padding keeps descenders from clipping. */
+@utility k-fade { background: var(--k-grad-ink); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+@utility k-fade-night { background: var(--k-grad-ink-night); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+/* Film grain for a large gradient, so it doesn't band. */
+@utility k-grain { &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.600 0 0 0 -.3'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); } }
+/* Gradient hairline ring: announcement pill, AI input */
+@utility k-ring-glance { border: 1.5px solid transparent; background: linear-gradient(var(--k-bg), var(--k-bg)) padding-box, var(--k-grad-glance) border-box; }
+/* Loading. One light band crosses every bar at once. Set --sheen-speed or --sheen-strength on a parent to tune it. */
+@utility k-sheen { position: relative; overflow: hidden; background: var(--k-bg-mute); &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k-sheen) var(--sheen-strength, 60%), transparent), transparent); transform: translateX(-100%); animation: k-sheen var(--sheen-speed, 750ms) ease-in-out infinite; } }
+@keyframes k-sheen { to { transform: translateX(100%); } }
+/* A short line of ink text that is still working */
+@utility k-text-sheen { background: linear-gradient(90deg, var(--k-ink) 40%, var(--k-ink-disabled) 50%, var(--k-ink) 60%) 100% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: k-text-sheen 1.6s linear infinite; }
+@keyframes k-text-sheen { to { background-position: 0 0; } }
+@utility k-pulse { animation: k-pulse var(--pulse-speed, 1600ms) ease-in-out infinite; }
+@keyframes k-pulse { 50% { opacity: var(--pulse-low, .4); } }
+/* A round light behind the active icon, on night only */
+@utility k-glow { position: relative; &::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(circle closest-side, var(--glow) 35%, transparent); } }
+/* Scroll areas fade at an edge only while there is more past it */
+@property --k-ft { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --k-fb { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@utility k-scroll-fade { @supports (animation-timeline: scroll(self)) { mask-image: linear-gradient(transparent, #000 var(--k-ft), #000 calc(100% - var(--k-fb)), transparent); animation: k-fade-top linear both, k-fade-end linear both; animation-timeline: scroll(self), scroll(self); animation-range: 0 32px, calc(100% - 32px) 100%; } }
+@keyframes k-fade-top { from { --k-ft: 0px; } to { --k-ft: 28px; } }
+@keyframes k-fade-end { from { --k-fb: 28px; } to { --k-fb: 0px; } }
+@media (prefers-reduced-motion: reduce) { .k-sheen::after { animation: none; } .k-pulse { animation: none; } .k-text-sheen { animation: none; background: none; color: var(--k-ink); } }
+/* AI text. Add k-shimmer only while something is being generated. */
+@utility k-ai-text { background: var(--k-grad-ai-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@utility k-shimmer { -webkit-mask: linear-gradient(100deg, #000 40%, #0006 50%, #000 60%) 100% 0 / 250% 100%; mask: linear-gradient(100deg, #000 40%, #0006 50%, #000 60%) 100% 0 / 250% 100%; animation: k-shimmer 1.6s linear infinite; }
+@keyframes k-shimmer { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .k-shimmer { animation: none; -webkit-mask: none; mask: none; } }
